@@ -1,0 +1,1033 @@
+{
+ "slides": [
+  "cover",
+  "kpis",
+  "comp",
+  "bars",
+  "rank",
+  "cri",
+  "apr",
+  "prox",
+  "end"
+ ],
+ "elementos": [
+  {
+   "slide": 0,
+   "nome": "cv_cli",
+   "grupo": null
+  },
+  {
+   "slide": 0,
+   "nome": "cv_tit",
+   "grupo": null
+  },
+  {
+   "slide": 0,
+   "nome": "cv_pill",
+   "grupo": null
+  },
+  {
+   "slide": 0,
+   "nome": "cv_per",
+   "grupo": null
+  },
+  {
+   "slide": 0,
+   "nome": "cv_dot",
+   "grupo": null
+  },
+  {
+   "slide": 0,
+   "nome": "cv_logo",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "kp_tit",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "kp_res",
+   "grupo": null
+  },
+  {
+   "slide": 1,
+   "nome": "kp1_card",
+   "grupo": "kpi1"
+  },
+  {
+   "slide": 1,
+   "nome": "kp1_val",
+   "grupo": "kpi1"
+  },
+  {
+   "slide": 1,
+   "nome": "kp1_lbl",
+   "grupo": "kpi1"
+  },
+  {
+   "slide": 1,
+   "nome": "kp1_ant",
+   "grupo": "kpi1"
+  },
+  {
+   "slide": 1,
+   "nome": "kp1_del",
+   "grupo": "kpi1"
+  },
+  {
+   "slide": 1,
+   "nome": "kp2_card",
+   "grupo": "kpi2"
+  },
+  {
+   "slide": 1,
+   "nome": "kp2_val",
+   "grupo": "kpi2"
+  },
+  {
+   "slide": 1,
+   "nome": "kp2_lbl",
+   "grupo": "kpi2"
+  },
+  {
+   "slide": 1,
+   "nome": "kp2_ant",
+   "grupo": "kpi2"
+  },
+  {
+   "slide": 1,
+   "nome": "kp2_del",
+   "grupo": "kpi2"
+  },
+  {
+   "slide": 1,
+   "nome": "kp3_card",
+   "grupo": "kpi3"
+  },
+  {
+   "slide": 1,
+   "nome": "kp3_val",
+   "grupo": "kpi3"
+  },
+  {
+   "slide": 1,
+   "nome": "kp3_lbl",
+   "grupo": "kpi3"
+  },
+  {
+   "slide": 1,
+   "nome": "kp3_ant",
+   "grupo": "kpi3"
+  },
+  {
+   "slide": 1,
+   "nome": "kp3_del",
+   "grupo": "kpi3"
+  },
+  {
+   "slide": 1,
+   "nome": "kp4_card",
+   "grupo": "kpi4"
+  },
+  {
+   "slide": 1,
+   "nome": "kp4_val",
+   "grupo": "kpi4"
+  },
+  {
+   "slide": 1,
+   "nome": "kp4_lbl",
+   "grupo": "kpi4"
+  },
+  {
+   "slide": 1,
+   "nome": "kp4_ant",
+   "grupo": "kpi4"
+  },
+  {
+   "slide": 1,
+   "nome": "kp4_del",
+   "grupo": "kpi4"
+  },
+  {
+   "slide": 2,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "cp_tit",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "cp_ha",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "cp_hd",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "cp_hv",
+   "grupo": null
+  },
+  {
+   "slide": 2,
+   "nome": "cp1_band",
+   "grupo": "row1"
+  },
+  {
+   "slide": 2,
+   "nome": "cp1_dot",
+   "grupo": "row1"
+  },
+  {
+   "slide": 2,
+   "nome": "cp1_m",
+   "grupo": "row1"
+  },
+  {
+   "slide": 2,
+   "nome": "cp1_a",
+   "grupo": "row1"
+  },
+  {
+   "slide": 2,
+   "nome": "cp1_d",
+   "grupo": "row1"
+  },
+  {
+   "slide": 2,
+   "nome": "cp1_v",
+   "grupo": "row1"
+  },
+  {
+   "slide": 2,
+   "nome": "cp2_band",
+   "grupo": "row2"
+  },
+  {
+   "slide": 2,
+   "nome": "cp2_dot",
+   "grupo": "row2"
+  },
+  {
+   "slide": 2,
+   "nome": "cp2_m",
+   "grupo": "row2"
+  },
+  {
+   "slide": 2,
+   "nome": "cp2_a",
+   "grupo": "row2"
+  },
+  {
+   "slide": 2,
+   "nome": "cp2_d",
+   "grupo": "row2"
+  },
+  {
+   "slide": 2,
+   "nome": "cp2_v",
+   "grupo": "row2"
+  },
+  {
+   "slide": 2,
+   "nome": "cp3_band",
+   "grupo": "row3"
+  },
+  {
+   "slide": 2,
+   "nome": "cp3_dot",
+   "grupo": "row3"
+  },
+  {
+   "slide": 2,
+   "nome": "cp3_m",
+   "grupo": "row3"
+  },
+  {
+   "slide": 2,
+   "nome": "cp3_a",
+   "grupo": "row3"
+  },
+  {
+   "slide": 2,
+   "nome": "cp3_d",
+   "grupo": "row3"
+  },
+  {
+   "slide": 2,
+   "nome": "cp3_v",
+   "grupo": "row3"
+  },
+  {
+   "slide": 2,
+   "nome": "cp4_band",
+   "grupo": "row4"
+  },
+  {
+   "slide": 2,
+   "nome": "cp4_dot",
+   "grupo": "row4"
+  },
+  {
+   "slide": 2,
+   "nome": "cp4_m",
+   "grupo": "row4"
+  },
+  {
+   "slide": 2,
+   "nome": "cp4_a",
+   "grupo": "row4"
+  },
+  {
+   "slide": 2,
+   "nome": "cp4_d",
+   "grupo": "row4"
+  },
+  {
+   "slide": 2,
+   "nome": "cp4_v",
+   "grupo": "row4"
+  },
+  {
+   "slide": 2,
+   "nome": "cp5_band",
+   "grupo": "row5"
+  },
+  {
+   "slide": 2,
+   "nome": "cp5_dot",
+   "grupo": "row5"
+  },
+  {
+   "slide": 2,
+   "nome": "cp5_m",
+   "grupo": "row5"
+  },
+  {
+   "slide": 2,
+   "nome": "cp5_a",
+   "grupo": "row5"
+  },
+  {
+   "slide": 2,
+   "nome": "cp5_d",
+   "grupo": "row5"
+  },
+  {
+   "slide": 2,
+   "nome": "cp5_v",
+   "grupo": "row5"
+  },
+  {
+   "slide": 3,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "br_tit",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "br_des",
+   "grupo": null
+  },
+  {
+   "slide": 3,
+   "nome": "br1_bar",
+   "grupo": "bar1"
+  },
+  {
+   "slide": 3,
+   "nome": "br1_val",
+   "grupo": "bar1"
+  },
+  {
+   "slide": 3,
+   "nome": "br1_lbl",
+   "grupo": "bar1"
+  },
+  {
+   "slide": 3,
+   "nome": "br2_bar",
+   "grupo": "bar2"
+  },
+  {
+   "slide": 3,
+   "nome": "br2_val",
+   "grupo": "bar2"
+  },
+  {
+   "slide": 3,
+   "nome": "br2_lbl",
+   "grupo": "bar2"
+  },
+  {
+   "slide": 3,
+   "nome": "br3_bar",
+   "grupo": "bar3"
+  },
+  {
+   "slide": 3,
+   "nome": "br3_val",
+   "grupo": "bar3"
+  },
+  {
+   "slide": 3,
+   "nome": "br3_lbl",
+   "grupo": "bar3"
+  },
+  {
+   "slide": 3,
+   "nome": "br4_bar",
+   "grupo": "bar4"
+  },
+  {
+   "slide": 3,
+   "nome": "br4_val",
+   "grupo": "bar4"
+  },
+  {
+   "slide": 3,
+   "nome": "br4_lbl",
+   "grupo": "bar4"
+  },
+  {
+   "slide": 3,
+   "nome": "br5_bar",
+   "grupo": "bar5"
+  },
+  {
+   "slide": 3,
+   "nome": "br5_val",
+   "grupo": "bar5"
+  },
+  {
+   "slide": 3,
+   "nome": "br5_lbl",
+   "grupo": "bar5"
+  },
+  {
+   "slide": 3,
+   "nome": "br6_bar",
+   "grupo": "bar6"
+  },
+  {
+   "slide": 3,
+   "nome": "br6_val",
+   "grupo": "bar6"
+  },
+  {
+   "slide": 3,
+   "nome": "br6_lbl",
+   "grupo": "bar6"
+  },
+  {
+   "slide": 3,
+   "nome": "br7_bar",
+   "grupo": "bar7"
+  },
+  {
+   "slide": 3,
+   "nome": "br7_val",
+   "grupo": "bar7"
+  },
+  {
+   "slide": 3,
+   "nome": "br7_lbl",
+   "grupo": "bar7"
+  },
+  {
+   "slide": 3,
+   "nome": "br8_bar",
+   "grupo": "bar8"
+  },
+  {
+   "slide": 3,
+   "nome": "br8_val",
+   "grupo": "bar8"
+  },
+  {
+   "slide": 3,
+   "nome": "br8_lbl",
+   "grupo": "bar8"
+  },
+  {
+   "slide": 3,
+   "nome": "br9_bar",
+   "grupo": "bar9"
+  },
+  {
+   "slide": 3,
+   "nome": "br9_val",
+   "grupo": "bar9"
+  },
+  {
+   "slide": 3,
+   "nome": "br9_lbl",
+   "grupo": "bar9"
+  },
+  {
+   "slide": 3,
+   "nome": "br10_bar",
+   "grupo": "bar10"
+  },
+  {
+   "slide": 3,
+   "nome": "br10_val",
+   "grupo": "bar10"
+  },
+  {
+   "slide": 3,
+   "nome": "br10_lbl",
+   "grupo": "bar10"
+  },
+  {
+   "slide": 4,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "rk_tit",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "rk_txt",
+   "grupo": null
+  },
+  {
+   "slide": 4,
+   "nome": "rk1_card",
+   "grupo": "rank1"
+  },
+  {
+   "slide": 4,
+   "nome": "rk1_box",
+   "grupo": "rank1"
+  },
+  {
+   "slide": 4,
+   "nome": "rk1_num",
+   "grupo": "rank1"
+  },
+  {
+   "slide": 4,
+   "nome": "rk1_nom",
+   "grupo": "rank1"
+  },
+  {
+   "slide": 4,
+   "nome": "rk1_det",
+   "grupo": "rank1"
+  },
+  {
+   "slide": 4,
+   "nome": "rk2_card",
+   "grupo": "rank2"
+  },
+  {
+   "slide": 4,
+   "nome": "rk2_box",
+   "grupo": "rank2"
+  },
+  {
+   "slide": 4,
+   "nome": "rk2_num",
+   "grupo": "rank2"
+  },
+  {
+   "slide": 4,
+   "nome": "rk2_nom",
+   "grupo": "rank2"
+  },
+  {
+   "slide": 4,
+   "nome": "rk2_det",
+   "grupo": "rank2"
+  },
+  {
+   "slide": 4,
+   "nome": "rk3_card",
+   "grupo": "rank3"
+  },
+  {
+   "slide": 4,
+   "nome": "rk3_box",
+   "grupo": "rank3"
+  },
+  {
+   "slide": 4,
+   "nome": "rk3_num",
+   "grupo": "rank3"
+  },
+  {
+   "slide": 4,
+   "nome": "rk3_nom",
+   "grupo": "rank3"
+  },
+  {
+   "slide": 4,
+   "nome": "rk3_det",
+   "grupo": "rank3"
+  },
+  {
+   "slide": 5,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 5,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 5,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 5,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 5,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 5,
+   "nome": "cr_tit",
+   "grupo": null
+  },
+  {
+   "slide": 5,
+   "nome": "cr1_img",
+   "grupo": "cri1"
+  },
+  {
+   "slide": 5,
+   "nome": "cr1_nom",
+   "grupo": "cri1"
+  },
+  {
+   "slide": 5,
+   "nome": "cr1_det",
+   "grupo": "cri1"
+  },
+  {
+   "slide": 5,
+   "nome": "cr2_img",
+   "grupo": "cri2"
+  },
+  {
+   "slide": 5,
+   "nome": "cr2_nom",
+   "grupo": "cri2"
+  },
+  {
+   "slide": 5,
+   "nome": "cr2_det",
+   "grupo": "cri2"
+  },
+  {
+   "slide": 5,
+   "nome": "cr3_img",
+   "grupo": "cri3"
+  },
+  {
+   "slide": 5,
+   "nome": "cr3_nom",
+   "grupo": "cri3"
+  },
+  {
+   "slide": 5,
+   "nome": "cr3_det",
+   "grupo": "cri3"
+  },
+  {
+   "slide": 6,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 6,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 6,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 6,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 6,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 6,
+   "nome": "ap_tit",
+   "grupo": null
+  },
+  {
+   "slide": 6,
+   "nome": "ap1_card",
+   "grupo": "apr1"
+  },
+  {
+   "slide": 6,
+   "nome": "ap1_dw",
+   "grupo": "apr1"
+  },
+  {
+   "slide": 6,
+   "nome": "ap1_dt",
+   "grupo": "apr1"
+  },
+  {
+   "slide": 6,
+   "nome": "ap1_txt",
+   "grupo": "apr1"
+  },
+  {
+   "slide": 6,
+   "nome": "ap2_card",
+   "grupo": "apr2"
+  },
+  {
+   "slide": 6,
+   "nome": "ap2_dw",
+   "grupo": "apr2"
+  },
+  {
+   "slide": 6,
+   "nome": "ap2_dt",
+   "grupo": "apr2"
+  },
+  {
+   "slide": 6,
+   "nome": "ap2_txt",
+   "grupo": "apr2"
+  },
+  {
+   "slide": 6,
+   "nome": "ap3_card",
+   "grupo": "apr3"
+  },
+  {
+   "slide": 6,
+   "nome": "ap3_dw",
+   "grupo": "apr3"
+  },
+  {
+   "slide": 6,
+   "nome": "ap3_dt",
+   "grupo": "apr3"
+  },
+  {
+   "slide": 6,
+   "nome": "ap3_txt",
+   "grupo": "apr3"
+  },
+  {
+   "slide": 6,
+   "nome": "ap4_card",
+   "grupo": "apr4"
+  },
+  {
+   "slide": 6,
+   "nome": "ap4_dw",
+   "grupo": "apr4"
+  },
+  {
+   "slide": 6,
+   "nome": "ap4_dt",
+   "grupo": "apr4"
+  },
+  {
+   "slide": 6,
+   "nome": "ap4_txt",
+   "grupo": "apr4"
+  },
+  {
+   "slide": 7,
+   "nome": "b_sec",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "b_rep",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "b_num",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "b_foot",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "b_logo",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "px_tit",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "px_res",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "px_bar",
+   "grupo": null
+  },
+  {
+   "slide": 7,
+   "nome": "px1_nd",
+   "grupo": "step1"
+  },
+  {
+   "slide": 7,
+   "nome": "px1_pr",
+   "grupo": "step1"
+  },
+  {
+   "slide": 7,
+   "nome": "px1_ti",
+   "grupo": "step1"
+  },
+  {
+   "slide": 7,
+   "nome": "px1_tx",
+   "grupo": "step1"
+  },
+  {
+   "slide": 7,
+   "nome": "px2_nd",
+   "grupo": "step2"
+  },
+  {
+   "slide": 7,
+   "nome": "px2_pr",
+   "grupo": "step2"
+  },
+  {
+   "slide": 7,
+   "nome": "px2_ti",
+   "grupo": "step2"
+  },
+  {
+   "slide": 7,
+   "nome": "px2_tx",
+   "grupo": "step2"
+  },
+  {
+   "slide": 7,
+   "nome": "px3_nd",
+   "grupo": "step3"
+  },
+  {
+   "slide": 7,
+   "nome": "px3_pr",
+   "grupo": "step3"
+  },
+  {
+   "slide": 7,
+   "nome": "px3_ti",
+   "grupo": "step3"
+  },
+  {
+   "slide": 7,
+   "nome": "px3_tx",
+   "grupo": "step3"
+  },
+  {
+   "slide": 7,
+   "nome": "px4_nd",
+   "grupo": "step4"
+  },
+  {
+   "slide": 7,
+   "nome": "px4_pr",
+   "grupo": "step4"
+  },
+  {
+   "slide": 7,
+   "nome": "px4_ti",
+   "grupo": "step4"
+  },
+  {
+   "slide": 7,
+   "nome": "px4_tx",
+   "grupo": "step4"
+  },
+  {
+   "slide": 8,
+   "nome": "en_pan",
+   "grupo": null
+  },
+  {
+   "slide": 8,
+   "nome": "en_txt",
+   "grupo": null
+  },
+  {
+   "slide": 8,
+   "nome": "en_tit",
+   "grupo": null
+  },
+  {
+   "slide": 8,
+   "nome": "en1_dt",
+   "grupo": "ag1"
+  },
+  {
+   "slide": 8,
+   "nome": "en1_tx",
+   "grupo": "ag1"
+  },
+  {
+   "slide": 8,
+   "nome": "en2_dt",
+   "grupo": "ag2"
+  },
+  {
+   "slide": 8,
+   "nome": "en2_tx",
+   "grupo": "ag2"
+  },
+  {
+   "slide": 8,
+   "nome": "en3_dt",
+   "grupo": "ag3"
+  },
+  {
+   "slide": 8,
+   "nome": "en3_tx",
+   "grupo": "ag3"
+  },
+  {
+   "slide": 8,
+   "nome": "en_logo",
+   "grupo": null
+  }
+ ],
+ "barra": {
+  "w": 120,
+  "h0": 100,
+  "base_y": 880,
+  "area_x": 88,
+  "area_w": 1744,
+  "max_h": 300
+ }
+}

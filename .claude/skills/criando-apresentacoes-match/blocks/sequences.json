@@ -1,0 +1,23 @@
+{
+ "formatos": {
+  "curto": {
+   "descricao": "Cerca de 10 slides. Para cliente com pouco tempo ou proposta simples.",
+   "antes": ["capa", "diagnostico", "cadeia-5-nos"],
+   "arco": [],
+   "depois": ["cards-4", "aplicativo-gestao", "painel-gestao", "entregaveis-squad", "limites-humanos", "investimento", "decisao-2-areas"]
+  },
+  "padrao": {
+   "descricao": "Cerca de 25 slides. Dois arcos de problema, abertura de mercado e fases.",
+   "antes": ["capa", "intro-velocidade", "intro-adocao", "intro-agentes", "diagnostico", "estrutura-hoje", "cadeia-5-nos"],
+   "arco": ["divisor-problema", "lista-3-itens", "agente-apresentacao", "celulares-duplo"],
+   "depois": ["aplicativo-gestao", "painel-gestao", "entregaveis-squad", "agentes-trio", "limites-humanos", "sigilo", "fases-3", "investimento", "decisao-2-areas"]
+  },
+  "completo": {
+   "descricao": "Cerca de 35 slides. Três arcos com dado, exemplos práticos, painel, fases e escopo por fase.",
+   "antes": ["capa", "intro-velocidade", "intro-adocao", "intro-agentes", "diagnostico", "estrutura-hoje", "cadeia-5-nos"],
+   "arco": ["divisor-problema", "lista-3-itens", "dados-barras", "agente-apresentacao", "celulares-duplo", "chat-relatorio"],
+   "depois": ["aplicativo-gestao", "painel-gestao", "chat-resumo-dia", "entregaveis-squad", "agentes-trio", "limites-humanos", "sigilo", "fases-3", "fases-incluso", "investimento", "decisao-2-areas"]
+  }
+ },
+ "nota": "O arco se repete uma vez por área. O último arco pode fechar com problema-solucao-3. Troque blocos do arco conforme o cliente (ex.: quadrinhos-4, faixa-24h, cadeia-5-nos-rodape, cards-4)."
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "raio-x-perfil",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Segue o CSV que exportei do Viral Finder do perfil desse cliente. Faz um raio-x completo do perfil pra mim, quero entregar pra eles. O Chrome tá conectado se precisar ler os posts.",
+      "expected_output": "Documento HTML completo no design system da Match, com os 8 blocos (sumario executivo, retrato quantitativo, pilares, gancho, voz do publico, inflexao, oportunidades, metodo), com dados reais do CSV e citacoes reais lidas via Chrome. Salvo em outputs e apresentado.",
+      "files": ["data.csv"]
+    },
+    {
+      "id": 2,
+      "prompt": "Analisa esse perfil do Instagram aqui pra mim, quero entender o que funciona no conteudo deles. Segue o export.",
+      "expected_output": "Deve acionar o skill, rodar a analise quantitativa do CSV, ler posts via Chrome, e gerar o dossie. Reconhece 'analisar perfil' + CSV como gatilho.",
+      "files": ["data.csv"]
+    },
+    {
+      "id": 3,
+      "prompt": "Cliente pequeno, nao precisa do dossie inteiro. Me da uma versao enxuta do raio-x desse perfil aqui.",
+      "expected_output": "Versao enxuta: Hero + sumario executivo + pilares + gaps/oportunidades + footer. Nao gera os blocos completos.",
+      "files": ["data.csv"]
+    },
+    {
+      "id": 4,
+      "prompt": "Quero fazer aquele raio-x de perfil pra um cliente novo que entrou. Como faco?",
+      "expected_output": "Deve acionar o skill e conduzir o passo 0: entrevista de objetivos (de quem e o perfil, qual o objetivo, foco, completo ou enxuto), pedir o @ do perfil, ensinar a exportar no Viral Finder (link viralfinder.app + passo a passo), e confirmar o Chrome. Nao assume que ja tem CSV.",
+      "files": []
+    }
+  ]
+}

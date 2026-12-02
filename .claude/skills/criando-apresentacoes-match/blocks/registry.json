@@ -1,0 +1,3023 @@
+{
+ "version": 1,
+ "blocks": {
+  "capa": {
+   "desc": "Capa com coruja desenhando, nome do cliente e data",
+   "uso": "Sempre o primeiro slide",
+   "fixed": false,
+   "slide_ref": 1,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 22,
+     "optional": true
+    },
+    "nome_1": {
+     "default": "Exemplo: nome",
+     "kind": "html",
+     "max": 15
+    },
+    "nome_linha2_1": {
+     "default": "Exemplo: nome linha2",
+     "kind": "text",
+     "max": 21
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 28
+    },
+    "hint_1": {
+     "default": "Exemplo: hint",
+     "kind": "text",
+     "max": 52,
+     "optional": true
+    }
+   }
+  },
+  "intro-velocidade": {
+   "desc": "Gráfico Stanford HAI: velocidade de adoção da IA (53% em 3 anos)",
+   "uso": "Abertura de mercado, 1 de 3",
+   "fixed": true,
+   "slide_ref": 2,
+   "vars": {
+    "notes_1": {
+     "default": "O relatório compara a adoção da IA generativa com a do computador pessoal e da internet. A internet levou praticamente 25 anos para chegar a 91% de adoção; a IA generativa chegou a 53% em 3 anos. Não apresentar os 53% como percentual de empresas nem como metade da população mundial. Fonte: Stanford HAI, AI Index 2026, com dado original do Project on Workforce at Harvard, 2025.",
+     "kind": "text"
+    },
+    "alt_1": {
+     "default": "Gráfico: velocidade de adoção da IA por tecnologia, comparando IA generativa, internet e computador",
+     "kind": "text",
+     "max": 116
+    },
+    "to_1": {
+     "default": "91",
+     "kind": "number"
+    },
+    "to_2": {
+     "default": "53",
+     "kind": "number"
+    },
+    "titulo_1": {
+     "default": "A IA está sendo adotada<br>mais rápido que a internet",
+     "kind": "html",
+     "max": 59
+    },
+    "caixa_titulo_1": {
+     "default": "A internet levou praticamente 25 anos para chegar a essa adoção.",
+     "kind": "text",
+     "max": 76
+    },
+    "caixa_titulo_2": {
+     "default": "A IA, em apenas 3 anos, chegou a 53%.",
+     "kind": "text",
+     "max": 45
+    },
+    "fonte_1": {
+     "default": "Fonte: Stanford HAI, AI Index 2026. Dado original: The Project on Workforce at Harvard, 2025.",
+     "kind": "text",
+     "max": 109
+    }
+   }
+  },
+  "intro-adocao": {
+   "desc": "Gráfico Stanford HAI: 88% das organizações usam IA",
+   "uso": "Abertura de mercado, 2 de 3",
+   "fixed": true,
+   "slide_ref": 3,
+   "vars": {
+    "notes_1": {
+     "default": "Eram 55% em 2023, 78% em 2024 e 88% em 2025. Usar IA em alguma atividade não significa ter agentes integrados aos processos. A pesquisa mede o uso de IA em pelo menos uma função; a expressão no dia a dia é a leitura do apresentador. Não acrescentar “nível 1”: essa classificação não pertence ao dado do relatório. O percentual corresponde às organizações pesquisadas, não a todas as empresas brasileiras. Fonte: Stanford HAI, AI Index 2026, com dado original da McKinsey & Company Survey, 2025.",
+     "kind": "text"
+    },
+    "alt_1": {
+     "default": "Gráfico: uso de IA por organizações no mundo, de 2023 a 2025",
+     "kind": "text",
+     "max": 72
+    },
+    "to_1": {
+     "default": "55",
+     "kind": "number"
+    },
+    "to_2": {
+     "default": "78",
+     "kind": "number"
+    },
+    "to_3": {
+     "default": "88",
+     "kind": "number"
+    },
+    "titulo_1": {
+     "default": "88% das empresas pesquisadas<br>já utilizam IA no dia a dia",
+     "kind": "html",
+     "max": 66
+    },
+    "abertura_1": {
+     "default": "Eram",
+     "kind": "text",
+     "max": 7
+    },
+    "ano_1": {
+     "default": "em 2023",
+     "kind": "text",
+     "max": 11
+    },
+    "ano_2": {
+     "default": "em 2024",
+     "kind": "text",
+     "max": 11
+    },
+    "ano_3": {
+     "default": "em 2025",
+     "kind": "text",
+     "max": 11
+    },
+    "fonte_1": {
+     "default": "Fonte: Stanford HAI, AI Index 2026. Dado original: McKinsey & Company Survey, 2025.",
+     "kind": "text",
+     "max": 98
+    }
+   }
+  },
+  "intro-agentes": {
+   "desc": "Mapa de calor Stanford HAI: agentes em escala + cartões uso pontual x agente",
+   "uso": "Abertura de mercado, 3 de 3",
+   "fixed": true,
+   "slide_ref": 4,
+   "vars": {
+    "notes_1": {
+     "default": "O gráfico mostra agentes de IA em uso em escala por setor e função. Atenção: a maioria das combinações fica abaixo de 10%, mas há células mais altas, como tecnologia (até 24%) e seguros (até 20%). O dado é sobre agentes em escala; não significa que menos de 10% das empresas tenham feito qualquer experiência com agentes. Exemplo curto, em dois cliques: uso pontual é pedir à IA que escreva um lembrete; agente integrado é verificar uma pendência, lembrar o responsável e avisar a gestão se ela continuar aberta, conforme acessos e regras aprovados. Fonte: Stanford HAI, AI Index 2026, Figure 4.3.7 (página impressa 198), com dado original da McKinsey & Company Survey, 2025.",
+     "kind": "text"
+    },
+    "alt_1": {
+     "default": "Mapa de calor: agentes de IA em uso em escala por setor e função, 2025",
+     "kind": "text",
+     "max": 83
+    },
+    "titulo_1": {
+     "default": "A IA já está nas empresas.<br>Mas menos de 10% utilizam agentes de IA",
+     "kind": "html",
+     "max": 77
+    },
+    "tg_1": {
+     "default": "Uso pontual",
+     "kind": "text",
+     "max": 15
+    },
+    "texto_1": {
+     "default": "Pedir à IA que escreva um lembrete.",
+     "kind": "text",
+     "max": 43
+    },
+    "tg_2": {
+     "default": "Agente integrado",
+     "kind": "text",
+     "max": 21
+    },
+    "texto_2": {
+     "default": "Confere a pendência, lembra o responsável e avisa a gestão se ela continuar aberta.",
+     "kind": "text",
+     "max": 98
+    },
+    "fonte_1": {
+     "default": "Fonte: Stanford HAI, AI Index 2026, Figure 4.3.7. Dado original: McKinsey & Company Survey, 2025.",
+     "kind": "text",
+     "max": 114
+    }
+   }
+  },
+  "diagnostico": {
+   "desc": "Linha do tempo de 3 nós: o que foi considerado (formulário, reunião, hoje)",
+   "uso": "Logo depois da capa/abertura",
+   "fixed": false,
+   "slide_ref": 5,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "doc",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "mic",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "screen",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 15
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 52
+    },
+    "rotulo_1": {
+     "default": "Exemplo: rotul",
+     "kind": "text",
+     "max": 14
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 40
+    },
+    "rotulo_2": {
+     "default": "Exemplo: ro",
+     "kind": "text",
+     "max": 11
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 58
+    },
+    "rotulo_3": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 52
+    }
+   }
+  },
+  "estrutura-hoje": {
+   "desc": "Organograma: gestão acima de 2 áreas e 3 ferramentas que o cliente já usa",
+   "uso": "Explica a empresa antes dos problemas",
+   "fixed": false,
+   "slide_ref": 6,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "grid",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "caixa_titulo_4"
+    },
+    "icon_2": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "caixa_titulo_5"
+    },
+    "icon_3": {
+     "default": "app",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "caixa_titulo_6"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 20
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 23
+    },
+    "caixa_titulo_1": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "caixa_texto_1": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 55
+    },
+    "caixa_titulo_2": {
+     "default": "Exemplo: caix",
+     "kind": "text",
+     "max": 13
+    },
+    "caixa_texto_2": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 52
+    },
+    "caixa_titulo_3": {
+     "default": "Exemplo: ca",
+     "kind": "text",
+     "max": 11
+    },
+    "caixa_texto_3": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 55
+    },
+    "coluna_1": {
+     "default": "Exemplo: coluna",
+     "kind": "text",
+     "max": 32
+    },
+    "caixa_titulo_4": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "caixa_texto_4": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 29
+    },
+    "caixa_titulo_5": {
+     "default": "Exemplo: cai",
+     "kind": "text",
+     "max": 12
+    },
+    "caixa_texto_5": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 26
+    },
+    "caixa_titulo_6": {
+     "default": "Exemplo: caixa titul",
+     "kind": "text",
+     "max": 20
+    },
+    "caixa_texto_6": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 23
+    },
+    "rodape_1": {
+     "default": "Exemplo: rodape",
+     "kind": "text",
+     "max": 88
+    }
+   },
+   "atencao": "Comporta gestão e 2 áreas. Com 3 áreas, a terceira (gestão, financeiro) fica com o orquestrador e entra só como arco de problema. Os ícones das 3 ferramentas (icon_N) seguem a ordem das caixas de ferramenta; troque para combinar com cada uma."
+  },
+  "cadeia-5-nos": {
+   "desc": "Cadeia de 5 nós com setas: causa e efeito (título em 2 linhas)",
+   "uso": "Problema geral ou efeito dominó",
+   "fixed": false,
+   "slide_ref": 7,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "people",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "clock",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "eye",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "icon_4": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_4"
+    },
+    "icon_5": {
+     "default": "chart",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_5"
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 51
+    },
+    "rotulo_1": {
+     "default": "Exemplo: rotu",
+     "kind": "text",
+     "max": 13
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 36
+    },
+    "rotulo_2": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 38
+    },
+    "rotulo_3": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 17
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 36
+    },
+    "rotulo_4": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 17
+    },
+    "legenda_4": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 35
+    },
+    "rotulo_5": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 21
+    },
+    "legenda_5": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 42
+    }
+   }
+  },
+  "divisor-problema": {
+   "desc": "Tela de transição: Problema N + área + gargalos (3 bolinhas de progresso)",
+   "uso": "Abre cada arco de problema",
+   "fixed": false,
+   "slide_ref": 8,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "dvn_1": {
+     "default": "on",
+     "kind": "class",
+     "optional": true
+    },
+    "dvn_2": {
+     "default": "",
+     "kind": "class",
+     "optional": true
+    },
+    "dvn_3": {
+     "default": "",
+     "kind": "class",
+     "optional": true
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicke",
+     "kind": "text",
+     "max": 14
+    },
+    "nome_1": {
+     "default": "Exemplo: no",
+     "kind": "text",
+     "max": 11
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 37
+    }
+   },
+   "atencao": "Use as variáveis especiais \"atual\" (1, 2 ou 3: qual bolinha acende) e \"total\" (2 ou 3 bolinhas). O esqueleto já preenche."
+  },
+  "lista-3-itens": {
+   "desc": "Três itens com check e uma linha de apoio cada",
+   "uso": "O que falha na área",
+   "fixed": false,
+   "slide_ref": 9,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_3"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_5"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 26
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 29
+    },
+    "item_1": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 32
+    },
+    "item_2": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 59
+    },
+    "item_3": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 37
+    },
+    "item_4": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 63
+    },
+    "item_5": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 37
+    },
+    "item_6": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 53
+    }
+   }
+  },
+  "dados-barras": {
+   "desc": "Painel com 4 barras animadas + citação do cliente",
+   "uso": "Dado do cliente com número real da fonte dele",
+   "fixed": false,
+   "slide_ref": 10,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "w_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_3": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_3": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_4": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_4": {
+     "default": "0",
+     "kind": "number"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 26
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 35
+    },
+    "painel_titulo_1": {
+     "default": "Exemplo: painel titulo",
+     "kind": "text",
+     "max": 37
+    },
+    "barra_rotulo_1": {
+     "default": "Exemplo: barr",
+     "kind": "text",
+     "max": 13
+    },
+    "barra_rotulo_2": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "barra_rotulo_3": {
+     "default": "Exemplo: barra r",
+     "kind": "text",
+     "max": 16
+    },
+    "barra_rotulo_4": {
+     "default": "Exemplo: barra rotulo",
+     "kind": "text",
+     "max": 21
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 63
+    },
+    "painel_titulo_2": {
+     "default": "Exemplo: painel titulo",
+     "kind": "text",
+     "max": 30
+    },
+    "citacao_1": {
+     "default": "Exemplo: citacao",
+     "kind": "text",
+     "max": 54
+    },
+    "citacao_fonte_1": {
+     "default": "Exemplo: citacao fonte",
+     "kind": "text",
+     "max": 30
+    },
+    "linha_1": {
+     "default": "Exemplo: linha",
+     "kind": "text",
+     "max": 21
+    },
+    "detalhe_1": {
+     "default": "Exemplo: detalhe",
+     "kind": "text",
+     "max": 32
+    },
+    "linha_2": {
+     "default": "Exemplo: li",
+     "kind": "html",
+     "max": 11
+    }
+   },
+   "atencao": "Exige 4 números tirados da fonte do cliente e uma citação ou a fonte no painel da direita. Não derive números. Com 3 números use dados-barras-3; com menos, linha-tempo-3-kicker ou lista-3-itens."
+  },
+  "agente-apresentacao": {
+   "desc": "Apresenta um agente: rosto, nome grande, subtítulo, 4 tarefas",
+   "uso": "Um por área e o orquestrador",
+   "fixed": false,
+   "slide_ref": 11,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_3"
+    },
+    "icon_4": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_4"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 26
+    },
+    "nome_1": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 44
+    },
+    "item_1": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 31
+    },
+    "item_2": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 49
+    },
+    "item_3": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 34
+    },
+    "item_4": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 45
+    }
+   },
+   "atencao": "Os textos tratam o agente como \"o\". Se o nome for feminino, ajuste os artigos."
+  },
+  "celulares-duplo": {
+   "desc": "Dois celulares lado a lado, 5 cliques (profissional não responde, gestor recebe)",
+   "uso": "Exemplo prático com escalonamento",
+   "fixed": false,
+   "slide_ref": 12,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 27
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 49
+    },
+    "celular_1": {
+     "default": "Exemplo: celular",
+     "kind": "text",
+     "max": 26
+    },
+    "msg_1": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 62
+    },
+    "msg_2": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "msg_3": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 51
+    },
+    "chip_1": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 16
+    },
+    "celular_2": {
+     "default": "Exemplo: celular",
+     "kind": "text",
+     "max": 24
+    },
+    "msg_4": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 85
+    },
+    "msg_5": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 22
+    },
+    "msg_6": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 67
+    }
+   },
+   "atencao": "Os nomes de pessoas nas mensagens são fictícios. Selo de exemplo já incluso."
+  },
+  "linha-tempo-3-sub": {
+   "desc": "Linha do tempo de 3 nós com kicker e subtítulo",
+   "uso": "Processo em 3 momentos",
+   "fixed": false,
+   "slide_ref": 13,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "people",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "bell",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 26
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 29
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 65
+    },
+    "rotulo_1": {
+     "default": "Exemplo: rotu",
+     "kind": "text",
+     "max": 13
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 74
+    },
+    "rotulo_2": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 22
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 65
+    },
+    "rotulo_3": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 17
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 73
+    }
+   }
+  },
+  "celulares-duplo-b": {
+   "desc": "Dois celulares: mensagem chegando aos dois lados, 4 cliques",
+   "uso": "Exemplo prático de lembrete",
+   "fixed": false,
+   "slide_ref": 14,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 30
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 38
+    },
+    "celular_1": {
+     "default": "Exemplo: celular",
+     "kind": "text",
+     "max": 22
+    },
+    "msg_1": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 106
+    },
+    "msg_2": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 72
+    },
+    "msg_3": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 21
+    },
+    "celular_2": {
+     "default": "Exemplo: celular",
+     "kind": "text",
+     "max": 27
+    },
+    "msg_4": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 92
+    },
+    "msg_5": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 23
+    },
+    "msg_6": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 54
+    }
+   }
+  },
+  "chat-relatorio": {
+   "desc": "Conversa com o agente (4 cliques) + 3 vantagens ao lado",
+   "uso": "Relatório do mês ou resumo do dia",
+   "fixed": false,
+   "slide_ref": 15,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "vantagem_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "vantagem_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "vantagem_3"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 31
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 31
+    },
+    "chh_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "msg_1": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 84
+    },
+    "msg_2": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 90
+    },
+    "msg_3": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 20
+    },
+    "msg_4": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 92
+    },
+    "vantagem_1": {
+     "default": "Exemplo: vantagem",
+     "kind": "text",
+     "max": 29
+    },
+    "vantagem_2": {
+     "default": "Exemplo: vantagem",
+     "kind": "text",
+     "max": 51
+    },
+    "vantagem_3": {
+     "default": "Exemplo: vantagem",
+     "kind": "text",
+     "max": 32
+    }
+   },
+   "atencao": "Números inventados: mantenha o selo e não prometa ganho."
+  },
+  "cards-4": {
+   "desc": "Quatro cartões com ícone, título e frase",
+   "uso": "Gargalos ou capacidades",
+   "fixed": false,
+   "slide_ref": 17,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_1"
+    },
+    "icon_2": {
+     "default": "people",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_2"
+    },
+    "icon_3": {
+     "default": "clock",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_3"
+    },
+    "icon_4": {
+     "default": "doc",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_4"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 28
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 28
+    },
+    "card_titulo_1": {
+     "default": "Exemplo: card t",
+     "kind": "text",
+     "max": 15
+    },
+    "card_texto_1": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 44
+    },
+    "card_titulo_2": {
+     "default": "Exemplo: card",
+     "kind": "text",
+     "max": 13
+    },
+    "card_texto_2": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 53
+    },
+    "card_titulo_3": {
+     "default": "Exemplo: card titulo",
+     "kind": "text",
+     "max": 22
+    },
+    "card_texto_3": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 45
+    },
+    "card_titulo_4": {
+     "default": "Exemplo: card titulo",
+     "kind": "text",
+     "max": 20
+    },
+    "card_texto_4": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 51
+    }
+   }
+  },
+  "linha-tempo-3-kicker": {
+   "desc": "Linha do tempo de 3 nós com kicker e subtítulo (versão evidência)",
+   "uso": "Exemplo de falha contado pelo cliente",
+   "fixed": false,
+   "slide_ref": 18,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "clock",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "bell",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 28
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 31
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 66
+    },
+    "rotulo_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 46
+    },
+    "rotulo_2": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 30
+    },
+    "rotulo_3": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 43
+    }
+   }
+  },
+  "faixa-24h": {
+   "desc": "Faixa de 24 horas (equipe x agente) + 4 cartões menores",
+   "uso": "Agente que atende fora do horário",
+   "fixed": false,
+   "slide_ref": 20,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "clock",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_1"
+    },
+    "icon_2": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_2"
+    },
+    "icon_3": {
+     "default": "doc",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_3"
+    },
+    "icon_4": {
+     "default": "cal",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_4"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 28
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 28
+    },
+    "faixa_1": {
+     "default": "Exemplo: faixa",
+     "kind": "text",
+     "max": 23
+    },
+    "faixa_apoio_1": {
+     "default": "Exemplo: faixa apoio",
+     "kind": "text",
+     "max": 23
+    },
+    "faixa_2": {
+     "default": "Exemplo: faixa",
+     "kind": "text",
+     "max": 16
+    },
+    "faixa_apoio_2": {
+     "default": "Exemplo: faixa apoio",
+     "kind": "text",
+     "max": 37
+    },
+    "d24tk_1": {
+     "default": "Exemp",
+     "kind": "text",
+     "max": 5
+    },
+    "d24tk_2": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "d24tk_3": {
+     "default": "Exemp",
+     "kind": "text",
+     "max": 5
+    },
+    "card_titulo_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "card_texto_1": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 43
+    },
+    "card_titulo_2": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "card_texto_2": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 51
+    },
+    "card_titulo_3": {
+     "default": "Exemplo: car",
+     "kind": "text",
+     "max": 12
+    },
+    "card_texto_3": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 43
+    },
+    "card_titulo_4": {
+     "default": "Exemplo: card ",
+     "kind": "text",
+     "max": 14
+    },
+    "card_texto_4": {
+     "default": "Exemplo: card texto",
+     "kind": "text",
+     "max": 43
+    }
+   }
+  },
+  "cadeia-5-nos-rodape": {
+   "desc": "Cadeia de 5 nós com kicker e frase de rodapé",
+   "uso": "Fluxo de um processo (ex.: avaliação marcada)",
+   "fixed": false,
+   "slide_ref": 21,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "cal",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "clock",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "eye",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "icon_4": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_4"
+    },
+    "icon_5": {
+     "default": "send",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_5"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 28
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 35
+    },
+    "rotulo_1": {
+     "default": "Exemplo: ro",
+     "kind": "text",
+     "max": 11
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 34
+    },
+    "rotulo_2": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 31
+    },
+    "rotulo_3": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 15
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 26
+    },
+    "rotulo_4": {
+     "default": "Exemplo: rot",
+     "kind": "text",
+     "max": 12
+    },
+    "legenda_4": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 22
+    },
+    "rotulo_5": {
+     "default": "Exemplo: rotu",
+     "kind": "text",
+     "max": 13
+    },
+    "legenda_5": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 23
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 75
+    }
+   }
+  },
+  "quadrinhos-4": {
+   "desc": "História em quadrinhos de 4 quadros, 3 cliques",
+   "uso": "Mostra um dia com e sem agente",
+   "fixed": false,
+   "slide_ref": 22,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "quadro_1"
+    },
+    "icon_2": {
+     "default": "people",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "quadro_2"
+    },
+    "icon_3": {
+     "default": "bell",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "quadro_3"
+    },
+    "icon_4": {
+     "default": "screen",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "quadro_4"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 28
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 37
+    },
+    "chip_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "quadro_1": {
+     "default": "Exemplo: quadro",
+     "kind": "text",
+     "max": 57
+    },
+    "chip_2": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "quadro_2": {
+     "default": "Exemplo: quadro",
+     "kind": "text",
+     "max": 66
+    },
+    "chip_3": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "quadro_3": {
+     "default": "Exemplo: quadro",
+     "kind": "text",
+     "max": 66
+    },
+    "chip_4": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "quadro_4": {
+     "default": "Exemplo: quadro",
+     "kind": "text",
+     "max": 90
+    }
+   }
+  },
+  "problema-solucao-3": {
+   "desc": "Três linhas problema -> solução, um clique cada",
+   "uso": "Fecha um arco de problema",
+   "fixed": false,
+   "slide_ref": 24,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 24
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 30
+    },
+    "coluna_1": {
+     "default": "Exemplo: coluna",
+     "kind": "text",
+     "max": 30
+    },
+    "coluna_2": {
+     "default": "Exemplo: coluna",
+     "kind": "text",
+     "max": 17
+    },
+    "problema_1": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 38
+    },
+    "solucao_1": {
+     "default": "Exemplo: solucao",
+     "kind": "text",
+     "max": 58
+    },
+    "chip_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "problema_2": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 38
+    },
+    "solucao_2": {
+     "default": "Exemplo: solucao",
+     "kind": "text",
+     "max": 55
+    },
+    "chip_2": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "problema_3": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 38
+    },
+    "solucao_3": {
+     "default": "Exemplo: solucao",
+     "kind": "text",
+     "max": 58
+    },
+    "chip_3": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    }
+   }
+  },
+  "aplicativo-gestao": {
+   "desc": "Janela do aplicativo: menu à esquerda e painel com os agentes dentro",
+   "uso": "Apresenta o aplicativo da gestão",
+   "fixed": false,
+   "slide_ref": 25,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "cal",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_1"
+    },
+    "icon_2": {
+     "default": "grid",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_2"
+    },
+    "icon_3": {
+     "default": "people",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_3"
+    },
+    "icon_4": {
+     "default": "doc",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_4"
+    },
+    "icon_5": {
+     "default": "bolt",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_5"
+    },
+    "w_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kick",
+     "kind": "text",
+     "max": 13
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 28
+    },
+    "item_1": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 17
+    },
+    "item_2": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 21
+    },
+    "item_3": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 23
+    },
+    "item_4": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 29
+    },
+    "item_5": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 29
+    },
+    "app_cabecalho_1": {
+     "default": "Exemplo: app cabecalho",
+     "kind": "text",
+     "max": 23
+    },
+    "app_titulo_1": {
+     "default": "Exemplo: app ",
+     "kind": "text",
+     "max": 13
+    },
+    "app_texto_1": {
+     "default": "Exemplo: app texto",
+     "kind": "text",
+     "max": 23
+    },
+    "app_titulo_2": {
+     "default": "Exemplo: ap",
+     "kind": "text",
+     "max": 11
+    },
+    "app_texto_2": {
+     "default": "Exemplo: app texto",
+     "kind": "text",
+     "max": 23
+    },
+    "nome_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "agente_papel_1": {
+     "default": "Exemplo: agente ",
+     "kind": "text",
+     "max": 16
+    },
+    "nome_2": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "agente_papel_2": {
+     "default": "Exemplo: ag",
+     "kind": "text",
+     "max": 11
+    },
+    "nome_3": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "agente_papel_3": {
+     "default": "Exemplo: agen",
+     "kind": "text",
+     "max": 13
+    }
+   },
+   "atencao": "O nome do agente cabe até uns 7 caracteres (cartão pequeno). Os ícones seguem a ordem dos itens da esquerda."
+  },
+  "painel-gestao": {
+   "desc": "Painel com barras por dia e pendências, selo de exemplo ilustrativo",
+   "uso": "Tela do painel (dados de exemplo)",
+   "fixed": false,
+   "slide_ref": 26,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "w_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_3": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_3": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_4": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_4": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_5": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_5": {
+     "default": "0",
+     "kind": "number"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 36
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 23
+    },
+    "painel_titulo_1": {
+     "default": "Exemplo: painel titulo",
+     "kind": "text",
+     "max": 38
+    },
+    "barra_rotulo_1": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "barra_rotulo_2": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "barra_rotulo_3": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "barra_rotulo_4": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "barra_rotulo_5": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "painel_titulo_2": {
+     "default": "Exemplo: painel t",
+     "kind": "text",
+     "max": 17
+    },
+    "linha_1": {
+     "default": "Exemplo: linha",
+     "kind": "text",
+     "max": 24
+    },
+    "detalhe_1": {
+     "default": "Exemplo: detalhe",
+     "kind": "text",
+     "max": 17
+    },
+    "linha_2": {
+     "default": "Exem",
+     "kind": "html",
+     "max": 4
+    },
+    "linha_3": {
+     "default": "Exemplo: linha",
+     "kind": "text",
+     "max": 22
+    },
+    "detalhe_2": {
+     "default": "Exemplo: det",
+     "kind": "text",
+     "max": 12
+    },
+    "linha_4": {
+     "default": "Exem",
+     "kind": "html",
+     "max": 4
+    },
+    "linha_5": {
+     "default": "Exemplo: linha",
+     "kind": "text",
+     "max": 23
+    },
+    "detalhe_3": {
+     "default": "Exemplo: detal",
+     "kind": "text",
+     "max": 14
+    },
+    "linha_6": {
+     "default": "Exempl",
+     "kind": "html",
+     "max": 6
+    },
+    "linha_7": {
+     "default": "Exemplo: linha",
+     "kind": "text",
+     "max": 26
+    },
+    "detalhe_4": {
+     "default": "Exemplo: det",
+     "kind": "text",
+     "max": 12
+    },
+    "linha_8": {
+     "default": "Exem",
+     "kind": "html",
+     "max": 4
+    }
+   },
+   "atencao": "Dados de exemplo; o selo já vem incluso. Título de uma linha (até ~27 caracteres)."
+  },
+  "chat-resumo-dia": {
+   "desc": "Conversa de resumo do dia com 4 mensagens e 3 vantagens",
+   "uso": "Pergunta ao agente",
+   "fixed": false,
+   "slide_ref": 27,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "vantagem_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "vantagem_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "vantagem_3"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 17
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 38
+    },
+    "chh_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "msg_1": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 20
+    },
+    "msg_2": {
+     "default": "Exemplo: msg",
+     "kind": "html",
+     "max": 122
+    },
+    "msg_3": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 40
+    },
+    "msg_4": {
+     "default": "Exemplo: msg",
+     "kind": "text",
+     "max": 75
+    },
+    "vantagem_1": {
+     "default": "Exemplo: vantagem",
+     "kind": "text",
+     "max": 40
+    },
+    "vantagem_2": {
+     "default": "Exemplo: vantagem",
+     "kind": "text",
+     "max": 53
+    },
+    "vantagem_3": {
+     "default": "Exemplo: vantagem",
+     "kind": "text",
+     "max": 51
+    }
+   },
+   "atencao": "Números inventados: mantenha o selo."
+  },
+  "entregaveis-squad": {
+   "desc": "Organograma da solução: orquestrador, app, dois agentes e ferramentas",
+   "uso": "Resumo dos entregáveis",
+   "fixed": false,
+   "slide_ref": 28,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "grid",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "caixa_titulo_5"
+    },
+    "icon_2": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "caixa_titulo_6"
+    },
+    "icon_3": {
+     "default": "app",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "caixa_titulo_7"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kick",
+     "kind": "text",
+     "max": 13
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 19
+    },
+    "caixa_titulo_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "caixa_texto_1": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 27
+    },
+    "caixa_titulo_2": {
+     "default": "Exemplo: caixa",
+     "kind": "text",
+     "max": 14
+    },
+    "caixa_texto_2": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 31
+    },
+    "caixa_titulo_3": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "caixa_texto_3": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 40
+    },
+    "caixa_titulo_4": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "caixa_texto_4": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 32
+    },
+    "coluna_1": {
+     "default": "Exemplo: coluna",
+     "kind": "text",
+     "max": 42
+    },
+    "caixa_titulo_5": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "caixa_texto_5": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 29
+    },
+    "caixa_titulo_6": {
+     "default": "Exemplo: cai",
+     "kind": "text",
+     "max": 12
+    },
+    "caixa_texto_6": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 26
+    },
+    "caixa_titulo_7": {
+     "default": "Exemplo: caixa titul",
+     "kind": "text",
+     "max": 20
+    },
+    "caixa_texto_7": {
+     "default": "Exemplo: caixa texto",
+     "kind": "text",
+     "max": 23
+    },
+    "rodape_1": {
+     "default": "Exemplo: rodape",
+     "kind": "text",
+     "max": 73
+    }
+   },
+   "atencao": "Orquestrador + 2 agentes de área. Mais de 2 agentes de área pede blocos novos: avise o Arthur. Os ícones das 3 ferramentas seguem a ordem das caixas; troque para combinar. O orquestrador vem no topo e os dois agentes embaixo."
+  },
+  "agentes-trio": {
+   "desc": "Agente principal grande e dois agentes menores ligados a ele",
+   "uso": "Mostra o squad",
+   "fixed": false,
+   "slide_ref": 29,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_3"
+    },
+    "kicker_1": {
+     "default": "Exemplo: ki",
+     "kind": "text",
+     "max": 11
+    },
+    "nome_1": {
+     "default": "Exemplo:",
+     "kind": "text",
+     "max": 8
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 70
+    },
+    "item_1": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 39
+    },
+    "item_2": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 39
+    },
+    "item_3": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 46
+    },
+    "nome_2": {
+     "default": "Exemplo",
+     "kind": "text",
+     "max": 7
+    },
+    "agente_papel_1": {
+     "default": "Exemplo: agente papel",
+     "kind": "html",
+     "max": 54
+    },
+    "nome_3": {
+     "default": "Exempl",
+     "kind": "text",
+     "max": 6
+    },
+    "agente_papel_2": {
+     "default": "Exemplo: agente papel",
+     "kind": "html",
+     "max": 60
+    }
+   }
+  },
+  "limites-humanos": {
+   "desc": "Quatro limites com linha de apoio",
+   "uso": "O que continua humano",
+   "fixed": false,
+   "slide_ref": 30,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_3"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_5"
+    },
+    "icon_4": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "item_7"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicke",
+     "kind": "text",
+     "max": 14
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 27
+    },
+    "item_1": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 45
+    },
+    "item_2": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 80
+    },
+    "item_3": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 34
+    },
+    "item_4": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 68
+    },
+    "item_5": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 32
+    },
+    "item_6": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 60
+    },
+    "item_7": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 23
+    },
+    "item_8": {
+     "default": "Exemplo: item",
+     "kind": "text",
+     "max": 49
+    }
+   }
+  },
+  "sigilo": {
+   "desc": "Cadeado e 4 garantias de sigilo + frase",
+   "uso": "Dados e LGPD",
+   "fixed": false,
+   "slide_ref": 31,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "garantia_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "garantia_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "garantia_3"
+    },
+    "icon_4": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "garantia_4"
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 19
+    },
+    "garantia_1": {
+     "default": "Exemplo: garantia",
+     "kind": "text",
+     "max": 26
+    },
+    "garantia_2": {
+     "default": "Exemplo: garantia",
+     "kind": "text",
+     "max": 31
+    },
+    "garantia_3": {
+     "default": "Exemplo: garantia",
+     "kind": "text",
+     "max": 31
+    },
+    "garantia_4": {
+     "default": "Exemplo: garantia",
+     "kind": "text",
+     "max": 28
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 60
+    }
+   }
+  },
+  "fases-3": {
+   "desc": "Linha do tempo de 3 fases com subtítulo",
+   "uso": "Entrega em fases",
+   "fixed": false,
+   "slide_ref": 32,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "chart",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 23
+    },
+    "subtitulo_1": {
+     "default": "Exemplo: subtitulo",
+     "kind": "text",
+     "max": 77
+    },
+    "rotulo_1": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 69
+    },
+    "rotulo_2": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 55
+    },
+    "rotulo_3": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 32
+    }
+   },
+   "atencao": "Se a Fase 3 não foi definida, escreva \"A definir com vocês\" em vez de inventar escopo."
+  },
+  "fases-incluso": {
+   "desc": "Três cartões largos: o que cada fase inclui + frase de fora do escopo",
+   "uso": "Escopo por fase",
+   "fixed": false,
+   "slide_ref": 33,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_1"
+    },
+    "icon_2": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_2"
+    },
+    "icon_3": {
+     "default": "chart",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "card_titulo_3"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kick",
+     "kind": "text",
+     "max": 13
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 28
+    },
+    "card_titulo_1": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "card_texto_1": {
+     "default": "Exemplo: card texto",
+     "kind": "html",
+     "max": 99
+    },
+    "card_titulo_2": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "card_texto_2": {
+     "default": "Exemplo: card texto",
+     "kind": "html",
+     "max": 80
+    },
+    "card_titulo_3": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "card_texto_3": {
+     "default": "Exemplo: card texto",
+     "kind": "html",
+     "max": 65
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 84
+    }
+   }
+  },
+  "investimento": {
+   "desc": "Preço de tabela riscado, preço final com contador, chips e lista do que inclui",
+   "uso": "Investimento (só com valores dados pelo Arthur)",
+   "fixed": false,
+   "slide_ref": 34,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "to_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_3"
+    },
+    "icon_4": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_4"
+    },
+    "icon_5": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_5"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 16
+    },
+    "preco_tabela_1": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "chip_1": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 22
+    },
+    "chip_2": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 21
+    },
+    "chip_3": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 22
+    },
+    "kicker_2": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 24
+    },
+    "inclui_1": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 28
+    },
+    "inclui_2": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 34
+    },
+    "inclui_3": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 39
+    },
+    "inclui_4": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 32
+    },
+    "inclui_5": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 34
+    }
+   },
+   "atencao": "Só entra com valores que o Arthur informou. O chip \"Valor de parceiro\" (chip_1) só vale para parceiro ou cliente anterior; senão escreva \"Valor da proposta\"."
+  },
+  "decisao-2-areas": {
+   "desc": "Pergunta final com dois cartões e três problemas em cada",
+   "uso": "Por onde começar",
+   "fixed": false,
+   "slide_ref": 35,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "people",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "area_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "problema_1"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "problema_2"
+    },
+    "icon_4": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "problema_3"
+    },
+    "icon_5": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "area_2"
+    },
+    "icon_6": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "problema_4"
+    },
+    "icon_7": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "problema_5"
+    },
+    "icon_8": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "problema_6"
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 24
+    },
+    "area_1": {
+     "default": "Exemplo: ar",
+     "kind": "text",
+     "max": 11
+    },
+    "problema_1": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 32
+    },
+    "problema_2": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 32
+    },
+    "problema_3": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 35
+    },
+    "area_2": {
+     "default": "Exemplo: area",
+     "kind": "text",
+     "max": 13
+    },
+    "problema_4": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 32
+    },
+    "problema_5": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 34
+    },
+    "problema_6": {
+     "default": "Exemplo: problema",
+     "kind": "text",
+     "max": 29
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 61
+    }
+   }
+  },
+  "dados-barras-3": {
+   "desc": "Painel com 3 barras animadas + citação ou fonte",
+   "uso": "Dado do cliente com 3 números da fonte dele",
+   "fixed": false,
+   "slide_ref": 10,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "w_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_2": {
+     "default": "0",
+     "kind": "number"
+    },
+    "w_3": {
+     "default": "0",
+     "kind": "number"
+    },
+    "to_3": {
+     "default": "0",
+     "kind": "number"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 26
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 35
+    },
+    "painel_titulo_1": {
+     "default": "Exemplo: painel titulo",
+     "kind": "text",
+     "max": 37
+    },
+    "barra_rotulo_1": {
+     "default": "Exemplo: barr",
+     "kind": "text",
+     "max": 13
+    },
+    "barra_rotulo_2": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "barra_rotulo_3": {
+     "default": "Exemplo: barra r",
+     "kind": "text",
+     "max": 16
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 63
+    },
+    "painel_titulo_2": {
+     "default": "Exemplo: painel titulo",
+     "kind": "text",
+     "max": 30
+    },
+    "citacao_1": {
+     "default": "Exemplo: citacao",
+     "kind": "text",
+     "max": 54
+    },
+    "citacao_fonte_1": {
+     "default": "Exemplo: citacao fonte",
+     "kind": "text",
+     "max": 30
+    },
+    "linha_1": {
+     "default": "Exemplo: linha",
+     "kind": "text",
+     "max": 21
+    },
+    "detalhe_1": {
+     "default": "Exemplo: detalhe",
+     "kind": "text",
+     "max": 32
+    },
+    "linha_2": {
+     "default": "Exemplo: li",
+     "kind": "html",
+     "max": 11
+    }
+   },
+   "atencao": "Igual ao dados-barras, mas com 3 barras. Só números que a fonte do cliente trouxe."
+  },
+  "investimento-rec": {
+   "desc": "Investimento com recorrência: preço de tabela riscado, preço final, parcelamento, à vista, linha de recorrência depois da implantação e lista do que inclui",
+   "uso": "Investimento quando a recorrência e as plataformas entram no mesmo slide (só com valores dados pelo Arthur)",
+   "fixed": false,
+   "slide_ref": 34,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "to_1": {
+     "default": "0",
+     "kind": "number"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_2"
+    },
+    "icon_3": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_3"
+    },
+    "icon_4": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_4"
+    },
+    "icon_5": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "inclui_5"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 16
+    },
+    "preco_tabela_1": {
+     "default": "Exemplo: ",
+     "kind": "text",
+     "max": 9
+    },
+    "chip_1": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 22
+    },
+    "chip_2": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 21
+    },
+    "chip_3": {
+     "default": "Exemplo: chip",
+     "kind": "text",
+     "max": 22
+    },
+    "kicker_2": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 24
+    },
+    "inclui_1": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 28
+    },
+    "inclui_2": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 34
+    },
+    "inclui_3": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 39
+    },
+    "inclui_4": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 32
+    },
+    "inclui_5": {
+     "default": "Exemplo: inclui",
+     "kind": "text",
+     "max": 34
+    },
+    "rec_kicker_1": {
+     "default": "Exemplo: rec kicker",
+     "kind": "text",
+     "max": 26
+    },
+    "rec_texto_1": {
+     "default": "Exemplo: rec texto",
+     "kind": "text",
+     "max": 60
+    }
+   },
+   "atencao": "Só entra com valores que o Arthur informou. O chip \"Valor de parceiro\" (chip_1) só vale para parceiro ou cliente anterior; senão escreva \"Valor da proposta\"."
+  },
+  "roadmap-5": {
+   "desc": "Roadmap de 5 passos (concluídos e próximos) com kicker e nota de rodapé",
+   "uso": "Próximos passos no fim da proposta",
+   "fixed": false,
+   "slide_ref": 21,
+   "vars": {
+    "notes_1": {
+     "default": "Exemplo: notes",
+     "kind": "text"
+    },
+    "icon_1": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_1"
+    },
+    "icon_2": {
+     "default": "check",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_2"
+    },
+    "icon_3": {
+     "default": "doc",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_3"
+    },
+    "icon_4": {
+     "default": "chat",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_4"
+    },
+    "icon_5": {
+     "default": "search",
+     "kind": "icon",
+     "optional": true,
+     "ctx": "rotulo_5"
+    },
+    "kicker_1": {
+     "default": "Exemplo: kicker",
+     "kind": "text",
+     "max": 28
+    },
+    "titulo_1": {
+     "default": "Exemplo: titulo",
+     "kind": "text",
+     "max": 35
+    },
+    "rotulo_1": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_1": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 48
+    },
+    "rotulo_2": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_2": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 48
+    },
+    "rotulo_3": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_3": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 48
+    },
+    "rotulo_4": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_4": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 48
+    },
+    "rotulo_5": {
+     "default": "Exemplo: rotulo",
+     "kind": "text",
+     "max": 16
+    },
+    "legenda_5": {
+     "default": "Exemplo: legenda",
+     "kind": "text",
+     "max": 48
+    },
+    "nota_1": {
+     "default": "Exemplo: nota",
+     "kind": "text",
+     "max": 75
+    }
+   }
+  }
+ }
+}
