@@ -1,0 +1,8 @@
+{
+  "name": "meu-plugin",
+  "version": "1.0.0",
+  "description": "Descrição curta do que o plugin faz.",
+  "author": {
+    "name": "Seu Nome"
+  }
+}
