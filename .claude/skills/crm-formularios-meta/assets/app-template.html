@@ -1,0 +1,799 @@
+<div id="app"></div>
+
+<style>
+  :root{
+    --azul:#1B6EC2; --azul-escuro:#12539A; --navy:#2B3440; --cinza:#6B7A8C;
+    --linha:#E2E7EE; --fundo:#F4F6F9; --branco:#fff; --vermelho:#C8452F; --ambar:#C98A1B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  #app{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--fundo); color:var(--navy); min-height:100vh; font-size:14px;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:13px}
+
+  .btn{background:var(--azul);color:#fff;border-radius:6px;padding:9px 14px;font-size:13px;font-weight:500}
+  .btn:hover{background:var(--azul-escuro)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn-vazio{background:#fff;color:var(--cinza);border:1px solid var(--linha);border-radius:6px;padding:7px 12px;font-size:12.5px;font-weight:500}
+  .btn-vazio:hover{border-color:var(--azul);color:var(--azul)}
+  .campo{width:100%;padding:8px 10px;border:1px solid var(--linha);border-radius:6px;color:var(--navy);background:#fff;outline:none}
+  .campo:focus{border-color:var(--azul)}
+  .rotulo{display:block;font-size:11px;font-weight:600;color:var(--cinza);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .cartao{background:#fff;border:1px solid var(--linha);border-radius:9px;padding:20px}
+  .chip{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:5px 11px;font-size:12px;color:var(--cinza);font-weight:500}
+  .chip:hover{border-color:var(--azul);color:var(--azul)}
+  .chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+  .selo{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px;display:inline-block;white-space:nowrap}
+
+  .col::-webkit-scrollbar{width:6px;height:8px}
+  .col::-webkit-scrollbar-thumb{background:var(--linha);border-radius:4px}
+
+  .card{background:#fff;border:1px solid var(--linha);border-radius:7px;padding:10px 11px;margin-bottom:8px;cursor:grab;transition:box-shadow .12s,transform .12s}
+  .card:hover{box-shadow:0 2px 10px rgba(43,52,64,.10);transform:translateY(-1px)}
+  .card.arrastando{opacity:.4}
+  .coluna.alvo{background:#EDF4FC}
+
+  .tab{padding:14px 12px;font-size:13.5px;font-weight:500;color:var(--cinza);border-bottom:2px solid transparent}
+  .tab.on{color:var(--azul);border-bottom-color:var(--azul)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;padding:8px 10px 8px 0;font-size:11px;font-weight:600;color:var(--cinza);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--linha)}
+  td{padding:9px 10px 9px 0;border-bottom:1px solid var(--linha);color:var(--cinza)}
+
+  .cortina{position:fixed;inset:0;background:rgba(43,52,64,.28);z-index:40}
+  .painel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100vw;background:#fff;border-left:1px solid var(--linha);z-index:41;display:flex;flex-direction:column}
+
+  .num{font-variant-numeric:tabular-nums}
+  @media print{.nao-imprime{display:none!important}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:820px){
+    .lateral{position:fixed!important;left:0;top:0;bottom:0;z-index:50;transform:translateX(-100%);transition:transform .2s}
+    .lateral.aberta{transform:none}
+    .menu-mob{display:block!important}
+  }
+</style>
+
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useMemo,useRef,useCallback} = React;
+
+/* ─────────────── configuração ─────────────── */
+const APPS_SCRIPT_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+const PIXEL_ID = "SEU_PIXEL_ID";
+const ABAS_PADRAO = ["PRODUTO A","PRODUTO B"];
+
+const ETAPAS = [
+  {id:"novo",       nome:"Novo",            evento:null},
+  {id:"contato",    nome:"Contato feito",   evento:null},
+  {id:"qualificado",nome:"Qualificado",     evento:"CompleteRegistration"},
+  {id:"visita",     nome:"Visita agendada", evento:"Schedule"},
+  {id:"proposta",   nome:"Proposta",        evento:"InitiateCheckout"},
+  {id:"fechado",    nome:"Fechado",         evento:"Purchase"},
+  {id:"perdido",    nome:"Perdido",         evento:null},
+];
+
+const USUARIOS = {
+  adm:       {senha:"TROQUE-ESTA-SENHA", nome:"Administrador", papel:"adm"},
+  marketing: {senha:"TROQUE-ESTA-SENHA", nome:"Marketing",     papel:"marketing"},
+  corretor:  {senha:"TROQUE-ESTA-SENHA",nome:"Corretor",      papel:"corretor"},
+};
+
+const SCORE = {
+  quente:{rotulo:"Quente",cor:"#C8452F",bg:"#FBEEEB"},
+  morno: {rotulo:"Morno", cor:"#C98A1B",bg:"#FBF4E6"},
+  frio:  {rotulo:"Frio",  cor:"#6B7A8C",bg:"#EFF2F6"},
+};
+
+/* ─────────────── utilidades ─────────────── */
+const limpar = v => !v ? "" : String(v).replace(/_/g," ").replace(/\s+/g," ").replace(/\.$/,"").trim();
+const limparTel = v => !v ? "" : String(v).replace(/^p:/,"").replace(/[^\d+]/g,"");
+const acha = (linha,...termos) => {
+  const k = Object.keys(linha).find(k => termos.every(t => k.toLowerCase().includes(t)));
+  return k ? linha[k] : "";
+};
+
+function calcularScore(l){
+  let p = 0; const porque = [];
+  // os valores chegam do Meta com underscore no lugar de espaço
+  const norm = v => String(v||"").toLowerCase().replace(/_/g," ").replace(/\s+/g," ").trim();
+  const renda = norm(acha(l,"renda"));
+  if(/acima de r\$ ?[58]|acima de 8|8\.000|r\$ ?8000/.test(renda)){p+=2;porque.push("Renda alta");}
+  else if(/5\.?001|5001|3\.?501|3501|3 ?501|de r\$ ?3/.test(renda)){p+=1;porque.push("Renda média");}
+
+  const prazo = norm(acha(l,"prazo"));
+  if(/este m[eê]s|imediato|quero fechar/.test(prazo)){p+=3;porque.push("Quer fechar agora");}
+  else if(/3 meses/.test(prazo)){p+=2;porque.push("Prazo curto");}
+  else if(/6 meses/.test(prazo)){p+=1;porque.push("Prazo médio");}
+
+  const entrada = norm(acha(l,"entrada") || acha(l,"fgts"));
+  if(/j[áa] sei o saldo|tenho dispon[íi]vel|reservad|j[áa] tenho|sim, j[áa]/.test(entrada)){p+=2;porque.push("Entrada pronta");}
+  else if(/vou usar o fgts|mas n[ãa]o sei o saldo|posso reunir/.test(entrada)){p+=1;porque.push("Entrada possível");}
+
+  return {pontos:p, nivel: p>=5?"quente" : p>=3?"morno" : "frio", porque};
+}
+
+function validar(l){
+  const av = []; const d = l.telefone.replace(/\D/g,"");
+  if(d.length<10||d.length>14) av.push("Telefone inválido");
+  if(!l.nome.includes(" ")) av.push("Nome incompleto");
+  if(!/@/.test(l.email) || !/\./.test((l.email.split("@")[1]||""))) av.push("E-mail suspeito");
+  return av;
+}
+
+const CHAVE_PERGUNTA = /objetivo|renda|prazo|entrada|fgts|pets|filhos|situação|moradia|frequência|tipologia|valoriza|conhece|horário|mensagem|dúvida|atrai|motivador|garden|transporte|pessoas|prioridade|preferência|observação|mora/i;
+
+/* ─────────────── logo ─────────────── */
+function Logo({altura=24}){
+  return (
+    <div style={{display:"flex",alignItems:"center",gap:8}}>
+      <svg height={altura} viewBox="0 0 44 40" fill="none">
+        <path d="M0 0h13l10 12L13 24V12L0 0z" fill="#1B6EC2"/>
+        <path d="M0 12h13v28H0V12z" fill="#1B6EC2"/>
+        <path d="M31 0h13v18H31V0z" fill="#1B6EC2"/>
+        <path d="M31 22h13v18H31V22z" fill="#1B6EC2"/>
+      </svg>
+      <span style={{fontSize:altura*.82,fontWeight:500,letterSpacing:"-.03em",color:"#2B3440"}}>
+        Match<span style={{fontSize:altura*.4,verticalAlign:"super"}}> int.</span>
+      </span>
+    </div>
+  );
+}
+
+/* ─────────────── app ─────────────── */
+function App(){
+  const [usuario,setUsuario] = useState(null);
+  const [form,setForm] = useState({user:"",senha:"",erro:""});
+
+  const [abas,setAbas] = useState(ABAS_PADRAO);
+  const [leads,setLeads] = useState([]);
+  const [carregando,setCarregando] = useState(false);
+  const [erroCarga,setErroCarga] = useState("");
+  const [statusAbas,setStatusAbas] = useState([]);
+  const [atualizadoEm,setAtualizadoEm] = useState(null);
+
+  const [fEmp,setFEmp] = useState("todos");
+  const [fScore,setFScore] = useState("todos");
+  const [busca,setBusca] = useState("");
+  const [aba,setAba] = useState("kanban");
+  const [sel,setSel] = useState(null);
+  const [arrastando,setArrastando] = useState(null);
+  const [alvo,setAlvo] = useState(null);
+  const [menuAberto,setMenuAberto] = useState(false);
+  const [config,setConfig] = useState(false);
+
+  const [salvando,setSalvando] = useState(0);
+  const [erroSalvar,setErroSalvar] = useState("");
+  const [som,setSom] = useState(true);
+  const [capi,setCapi] = useState(false);
+  const [logCapi,setLogCapi] = useState([]);
+
+  const conhecidos = useRef(new Set());
+  const primeira = useRef(true);
+  const [,tick] = useState(0);
+
+  useEffect(()=>{ const t=setInterval(()=>tick(n=>n+1),30000); return ()=>clearInterval(t); },[]);
+
+  const bipar = useCallback(()=>{
+    if(!som) return;
+    try{
+      const ctx = new (window.AudioContext||window.webkitAudioContext)();
+      [880,1320].forEach((hz,i)=>{
+        const o=ctx.createOscillator(), g=ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.value=hz; o.type="sine";
+        const t0=ctx.currentTime+i*.13;
+        g.gain.setValueAtTime(.0001,t0);
+        g.gain.exponentialRampToValueAtTime(.16,t0+.02);
+        g.gain.exponentialRampToValueAtTime(.0001,t0+.2);
+        o.start(t0); o.stop(t0+.22);
+      });
+    }catch(e){}
+  },[som]);
+
+  /* ---------- Meta CAPI (via função de servidor) ---------- */
+  const enviarEvento = useCallback(async (lead,evento)=>{
+    if(!capi || !evento) return;
+    const registrar = (ok,detalhe)=> setLogCapi(l=>[{
+      hora:new Date().toLocaleTimeString("pt-BR"),evento,lead:lead.nome,ok,detalhe
+    },...l].slice(0,40));
+    try{
+      const r = await fetch("/api/capi",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          evento, id:lead.id, email:lead.email, telefone:lead.telefone,
+          empreendimento:lead.empreendimento, score:lead.score.nivel
+        })
+      });
+      const j = await r.json();
+      registrar(j.ok, j.ok ? `${j.recebidos||1} evento recebido` : (j.erro||"falha"));
+    }catch(e){
+      registrar(false,"função /api/capi indisponível (só funciona publicado no Vercel)");
+    }
+  },[capi]);
+
+  /* ---------- leitura ---------- */
+  const atualizar = useCallback(async ()=>{
+    setCarregando(true); setErroCarga("");
+    try{
+      const r = await fetch(`${APPS_SCRIPT_URL}?abas=${encodeURIComponent(abas.join(","))}`);
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const resposta = await r.json();
+      // v2 devolve {abas,status}; v1 devolvia as abas na raiz
+      const porAba = resposta.abas || resposta;
+      const salvos = resposta.status || {};
+
+      const todos = []; const status = [];
+      abas.forEach(nomeAba=>{
+        const linhas = porAba[nomeAba];
+        if(linhas == null){ status.push({aba:nomeAba,ok:false}); return; }
+        let validos = 0;
+        linhas.forEach(l=>{
+          const nome = String(acha(l,"full","name")||"").trim();
+          if(!nome || /test lead/i.test(nome)) return;
+          validos++;
+          todos.push({
+            id: String(l.id || `${nomeAba}-${nome}`),
+            nome,
+            telefone: limparTel(acha(l,"phone")),
+            email: String(acha(l,"email")||"").trim(),
+            empreendimento: nomeAba,
+            criadoEm: l.created_time || "",
+            anuncio: limpar(acha(l,"ad","name")),
+            plataforma: String(acha(l,"platform")||"").toUpperCase(),
+            score: calcularScore(l),
+            perguntas: Object.entries(l)
+              .filter(([k])=> k.includes("?")||k.includes(":")||CHAVE_PERGUNTA.test(k))
+              .map(([k,v])=>[limpar(k),limpar(v)])
+              .filter(([,v])=> v && !/test lead/i.test(v)),
+          });
+        });
+        status.push({aba:nomeAba,ok:true,qtd:validos});
+      });
+
+      setStatusAbas(status);
+      setLeads(ant=>{
+        const mapa = new Map(ant.map(l=>[l.id,l]));
+        let novos = 0;
+        const saida = todos.map(l=>{
+          const gravado = salvos[l.id];          // etapa vinda da planilha
+          const velho = mapa.get(l.id);          // estado já em tela
+          const etapa = gravado?.etapa || velho?.etapa || "novo";
+          const historico = velho?.historico || (gravado
+            ? [{para:gravado.etapa, quando:gravado.quando, quem:gravado.quem}]
+            : []);
+          if(!velho && !primeira.current && !conhecidos.current.has(l.id)) novos++;
+          conhecidos.current.add(l.id);
+          return {...l, etapa, historico};
+        });
+        if(novos>0) bipar();
+        return saida.sort((a,b)=> new Date(b.criadoEm) - new Date(a.criadoEm));
+      });
+      primeira.current = false;
+      setAtualizadoEm(new Date());
+    }catch(e){
+      setErroCarga(e.message);
+    }
+    setCarregando(false);
+  },[abas,bipar]);
+
+  useEffect(()=>{ if(usuario) atualizar(); },[usuario]);
+
+  /* Grava na planilha. Usa text/plain de propósito: com JSON o navegador
+     manda um preflight OPTIONS que o Apps Script não responde. */
+  const salvarEtapa = useCallback(async (id,etapa)=>{
+    setSalvando(s=>s+1);
+    try{
+      const r = await fetch(APPS_SCRIPT_URL,{
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({acao:"salvarEtapa", id, etapa, quem: usuario?.nome || ""})
+      });
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.erro||"recusado");
+      setErroSalvar("");
+    }catch(e){
+      setErroSalvar("Não consegui gravar a mudança na planilha. Ela vale nesta tela, mas se recarregar volta atrás.");
+    }
+    setSalvando(s=>s-1);
+  },[usuario]);
+
+  const mover = (id,etapaId)=>{
+    // lê do estado atual: o updater do setLeads roda depois, tarde demais
+    // para decidir aqui se grava ou não
+    const alvo = leads.find(l=>l.id===id);
+    if(!alvo || alvo.etapa===etapaId) return;
+
+    const e = ETAPAS.find(e=>e.id===etapaId);
+    if(e?.evento) enviarEvento(alvo,e.evento);
+
+    setLeads(ls=>ls.map(l=> l.id!==id ? l : {
+      ...l, etapa:etapaId,
+      historico:[...(l.historico||[]),
+        {para:etapaId, quando:new Date().toISOString(), quem:usuario.nome}]
+    }));
+
+    salvarEtapa(id, etapaId);
+  };
+
+
+  const visiveis = useMemo(()=>{
+    const q = busca.toLowerCase();
+    return leads.filter(l =>
+      (fEmp==="todos"   || l.empreendimento===fEmp) &&
+      (fScore==="todos" || l.score.nivel===fScore) &&
+      (!q || l.nome.toLowerCase().includes(q) || l.telefone.includes(q) || l.email.toLowerCase().includes(q))
+    );
+  },[leads,fEmp,fScore,busca]);
+
+  const m = useMemo(()=>{
+    const c = f => visiveis.filter(f).length;
+    return {
+      total: visiveis.length,
+      quentes: c(l=>l.score.nivel==="quente"),
+      mornos: c(l=>l.score.nivel==="morno"),
+      frios: c(l=>l.score.nivel==="frio"),
+      novos: c(l=>l.etapa==="novo"),
+      visitas: c(l=>["visita","proposta","fechado"].includes(l.etapa)),
+      fechados: c(l=>l.etapa==="fechado"),
+    };
+  },[visiveis]);
+
+  const baixarCSV = ()=>{
+    const cab = ["Nome","Telefone","E-mail","Empreendimento","Score","Pontos","Etapa","Entrada","Origem","Alertas"];
+    const linhas = [...visiveis].sort((a,b)=>b.score.pontos-a.score.pontos).map(l=>[
+      l.nome,l.telefone,l.email,l.empreendimento,SCORE[l.score.nivel].rotulo,l.score.pontos,
+      ETAPAS.find(e=>e.id===l.etapa)?.nome,
+      l.criadoEm ? new Date(l.criadoEm).toLocaleString("pt-BR") : "",
+      l.plataforma, validar(l).join(" / ")||"OK"
+    ].map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";"));
+    const blob = new Blob(["\uFEFF"+[cab.join(";"),...linhas].join("\n")],{type:"text/csv;charset=utf-8;"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `leads-match-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  };
+
+  /* ---------- login ---------- */
+  if(!usuario){
+    const entrar = ()=>{
+      const u = USUARIOS[form.user.toLowerCase().trim()];
+      if(u && u.senha===form.senha) setUsuario(u);
+      else setForm({...form,erro:"Usuário ou senha incorretos."});
+    };
+    return (
+      <div style={{display:"grid",placeItems:"center",minHeight:"100vh",padding:24}}>
+        <div style={{width:"100%",maxWidth:370}}>
+          <div style={{marginBottom:26}}><Logo altura={28}/></div>
+          <div className="cartao">
+            <h1 style={{fontSize:19,fontWeight:600,marginBottom:4}}>CRM de leads</h1>
+            <p style={{fontSize:13,color:"var(--cinza)",marginBottom:22}}>Entre para ver os leads da Nome do Cliente</p>
+            <label className="rotulo">Usuário</label>
+            <input className="campo" value={form.user} placeholder="adm, marketing ou corretor"
+              onChange={e=>setForm({...form,user:e.target.value,erro:""})}
+              onKeyDown={e=>e.key==="Enter"&&entrar()}/>
+            <label className="rotulo" style={{marginTop:14}}>Senha</label>
+            <input className="campo" type="password" value={form.senha}
+              onChange={e=>setForm({...form,senha:e.target.value,erro:""})}
+              onKeyDown={e=>e.key==="Enter"&&entrar()}/>
+            {form.erro && <p style={{color:"var(--vermelho)",fontSize:12.5,marginTop:12}}>{form.erro}</p>}
+            <button className="btn" style={{width:"100%",marginTop:20}} onClick={entrar}>Entrar</button>
+          </div>
+          <p style={{fontSize:11.5,color:"var(--cinza)",textAlign:"center",marginTop:18}}>
+            Match Inteligência · matchinteligencia.com.br
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- app ---------- */
+  return (
+    <div style={{display:"flex",minHeight:"100vh"}}>
+      {menuAberto && <div className="cortina nao-imprime" style={{zIndex:49}} onClick={()=>setMenuAberto(false)}/>}
+
+      <aside className={"lateral nao-imprime "+(menuAberto?"aberta":"")} style={{
+        width:246,flexShrink:0,background:"#fff",borderRight:"1px solid var(--linha)",
+        display:"flex",flexDirection:"column",position:"sticky",top:0,height:"100vh"}}>
+
+        <div style={{padding:"18px 18px 15px",borderBottom:"1px solid var(--linha)"}}><Logo altura={21}/></div>
+
+        <div style={{padding:16,flex:1,overflowY:"auto"}} className="col">
+          <button className="btn" style={{width:"100%"}} onClick={atualizar} disabled={carregando}>
+            {carregando?"Atualizando…":"Atualizar leads"}
+          </button>
+          {atualizadoEm &&
+            <p style={{fontSize:11,color:"var(--cinza)",marginTop:7}}>
+              Leitura das {atualizadoEm.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} · {leads.length} leads
+            </p>}
+
+          <label className="rotulo" style={{marginTop:18}}>Buscar</label>
+          <input className="campo" placeholder="Nome, telefone ou e-mail" value={busca} onChange={e=>setBusca(e.target.value)}/>
+
+          <label className="rotulo" style={{marginTop:16}}>Empreendimento</label>
+          <select className="campo" value={fEmp} onChange={e=>setFEmp(e.target.value)}>
+            <option value="todos">Todos</option>
+            {abas.map(a=><option key={a} value={a}>{a}</option>)}
+          </select>
+
+          <label className="rotulo" style={{marginTop:16}}>Score</label>
+          <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+            {["todos","quente","morno","frio"].map(s=>
+              <button key={s} className={"chip"+(fScore===s?" on":"")} onClick={()=>setFScore(s)}>
+                {s==="todos"?"Todos":SCORE[s].rotulo}
+              </button>)}
+          </div>
+
+          <div style={{marginTop:22,paddingTop:16,borderTop:"1px solid var(--linha)"}}>
+            <p className="rotulo">Resumo</p>
+            {[["Total",m.total],["Quentes",m.quentes],["Aguardando contato",m.novos],["Visita ou além",m.visitas]].map(([k,v])=>
+              <div key={k} style={{display:"flex",justifyContent:"space-between",fontSize:12.5,color:"var(--cinza)",padding:"4px 0"}}>
+                <span>{k}</span><strong className="num" style={{color:"var(--navy)"}}>{v}</strong>
+              </div>)}
+          </div>
+
+          <div style={{marginTop:20,paddingTop:16,borderTop:"1px solid var(--linha)"}}>
+            <label style={{display:"flex",alignItems:"center",gap:8,fontSize:12.5,color:"var(--cinza)",cursor:"pointer"}}>
+              <input type="checkbox" checked={som} onChange={e=>setSom(e.target.checked)}/>
+              Aviso sonoro em lead novo
+            </label>
+            <button className="btn-vazio" style={{width:"100%",marginTop:12}} onClick={()=>setConfig(true)}>Configurações</button>
+          </div>
+        </div>
+
+        <div style={{padding:14,borderTop:"1px solid var(--linha)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div>
+            <p style={{fontSize:12.5,fontWeight:600}}>{usuario.nome}</p>
+            <p style={{fontSize:11,color:"var(--cinza)"}}>{usuario.papel}</p>
+          </div>
+          <button className="btn-vazio" style={{padding:"5px 10px",fontSize:12}} onClick={()=>setUsuario(null)}>Sair</button>
+        </div>
+      </aside>
+
+      <main style={{flex:1,display:"flex",flexDirection:"column",minWidth:0}}>
+        <header className="nao-imprime" style={{background:"#fff",borderBottom:"1px solid var(--linha)",
+          padding:"0 14px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+          <div style={{display:"flex",alignItems:"center",gap:4}}>
+            <button className="menu-mob btn-vazio" style={{display:"none",marginRight:6}} onClick={()=>setMenuAberto(true)}>Menu</button>
+            {[["kanban","Kanban"],["relatorio","Relatório"],["eventos","Eventos Meta"]].map(([id,nome])=>
+              <button key={id} className={"tab"+(aba===id?" on":"")} onClick={()=>setAba(id)}>{nome}</button>)}
+          </div>
+          <div style={{display:"flex",gap:8,alignItems:"center"}}>
+            {salvando>0 &&
+              <span style={{fontSize:12,color:"var(--cinza)"}}>gravando…</span>}
+            <button className="btn-vazio" onClick={baixarCSV}>Exportar CSV</button>
+            <button className="btn-vazio" onClick={()=>window.print()}>Salvar PDF</button>
+          </div>
+        </header>
+
+        {erroSalvar &&
+          <div className="nao-imprime" style={{background:"#FBEEEB",borderBottom:"1px solid #F0C9C1",padding:"9px 16px",fontSize:12.5,color:"var(--vermelho)",display:"flex",justifyContent:"space-between",gap:12}}>
+            <span>{erroSalvar}</span>
+            <button className="btn-vazio" style={{padding:"3px 9px",flexShrink:0}} onClick={()=>setErroSalvar("")}>Ok</button>
+          </div>}
+
+        {erroCarga &&
+          <div className="nao-imprime" style={{background:"#FBEEEB",borderBottom:"1px solid #F0C9C1",padding:"9px 16px",fontSize:12.5,color:"var(--vermelho)"}}>
+            Não consegui ler a planilha: {erroCarga}. Verifique se o Apps Script está publicado como “Qualquer pessoa”.
+          </div>}
+
+        {!erroCarga && statusAbas.some(s=>!s.ok) &&
+          <div className="nao-imprime" style={{background:"#FBF4E6",borderBottom:"1px solid #EDD9AF",padding:"9px 16px",fontSize:12.5,color:"#8A5D0F"}}>
+            Abas não encontradas na planilha: {statusAbas.filter(s=>!s.ok).map(s=>s.aba).join(", ")}. Ajuste os nomes em Configurações.
+          </div>}
+
+        {aba==="kanban" &&
+          <div className="col" style={{flex:1,display:"flex",gap:12,padding:14,overflowX:"auto",alignItems:"flex-start"}}>
+            {ETAPAS.map(etapa=>{
+              const daEtapa = visiveis.filter(l=>l.etapa===etapa.id);
+              return (
+                <div key={etapa.id}
+                  className={"coluna"+(alvo===etapa.id?" alvo":"")}
+                  onDragOver={e=>{e.preventDefault();setAlvo(etapa.id);}}
+                  onDragLeave={()=>setAlvo(a=>a===etapa.id?null:a)}
+                  onDrop={()=>{ if(arrastando) mover(arrastando,etapa.id); setArrastando(null); setAlvo(null); }}
+                  style={{width:252,flexShrink:0,background:"#fff",border:"1px solid var(--linha)",borderRadius:9,transition:"background .12s"}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 12px",borderBottom:"1px solid var(--linha)"}}>
+                    <span style={{fontSize:12.5,fontWeight:600}}>{etapa.nome}</span>
+                    <span className="num" style={{fontSize:11,color:"var(--cinza)",background:"var(--fundo)",borderRadius:10,padding:"1px 7px"}}>{daEtapa.length}</span>
+                  </div>
+                  <div className="col" style={{overflowY:"auto",maxHeight:"calc(100vh - 190px)",padding:"8px 8px 4px"}}>
+                    {daEtapa.map(l=>
+                      <Card key={l.id} lead={l} arrastando={arrastando===l.id}
+                        onAbrir={()=>setSel(l)}
+                        onInicio={()=>setArrastando(l.id)}
+                        onFim={()=>{setArrastando(null);setAlvo(null);}}/>)}
+                    {!daEtapa.length &&
+                      <p style={{fontSize:12,color:"var(--cinza)",textAlign:"center",padding:"16px 6px"}}>
+                        {etapa.id==="novo" && carregando ? "Carregando…" : "Vazio"}
+                      </p>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>}
+
+        {aba==="relatorio" && <Relatorio leads={visiveis} m={m} abas={abas}/>}
+        {aba==="eventos" && <Eventos capi={capi} setCapi={setCapi} log={logCapi}/>}
+      </main>
+
+      {sel && <Painel lead={sel} onFechar={()=>setSel(null)} onMover={e=>{mover(sel.id,e);setSel(null);}}/>}
+      {config && <Config abas={abas} setAbas={setAbas} onFechar={()=>setConfig(false)}/>}
+    </div>
+  );
+}
+
+/* ─────────────── card ─────────────── */
+function Card({lead,onAbrir,onInicio,onFim,arrastando}){
+  const s = SCORE[lead.score.nivel];
+  const av = validar(lead);
+  const min = lead.criadoEm ? Math.floor((Date.now()-new Date(lead.criadoEm))/60000) : null;
+  // o alerta vermelho só faz sentido enquanto o lead é do dia; passou disso
+  // vira lead antigo e o vermelho perderia o significado de urgência
+  const atrasado = lead.etapa==="novo" && min!==null && min>5 && min<1440;
+  const antigo   = lead.etapa==="novo" && min!==null && min>=1440;
+  const tempo = min===null ? "" : min<60 ? `${min} min` : min<1440 ? `${Math.floor(min/60)} h` : `${Math.floor(min/1440)} d`;
+
+  return (
+    <div className={"card"+(arrastando?" arrastando":"")} draggable
+      onDragStart={onInicio} onDragEnd={onFim} onClick={onAbrir}
+      style={{borderLeft:`3px solid ${s.cor}`, borderColor: atrasado?"#F0C9C1":undefined}}>
+      <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"flex-start"}}>
+        <p style={{fontSize:13.5,fontWeight:600,lineHeight:1.3}}>{lead.nome}</p>
+        <span className="selo" style={{background:s.bg,color:s.cor,flexShrink:0}}>{s.rotulo}</span>
+      </div>
+      <p className="num" style={{fontSize:12,color:"var(--cinza)",marginTop:5}}>{lead.telefone||"sem telefone"}</p>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:9,gap:6}}>
+        <span style={{fontSize:11,color:"var(--cinza)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{lead.empreendimento}</span>
+        {tempo && <span style={{fontSize:10.5,flexShrink:0,fontWeight:atrasado?600:400,
+          color:atrasado?"var(--vermelho)":(antigo?"var(--ambar)":"var(--cinza)")}}>
+          {atrasado?"aguarda ":""}{tempo}</span>}
+      </div>
+      {av.length>0 && <p style={{fontSize:10.5,color:"var(--vermelho)",marginTop:7}}>{av.join(" · ")}</p>}
+    </div>
+  );
+}
+
+/* ─────────────── painel ─────────────── */
+function Painel({lead,onFechar,onMover}){
+  const s = SCORE[lead.score.nivel];
+  const av = validar(lead);
+  const zap = lead.telefone.replace(/\D/g,"");
+  return (
+    <>
+      <div className="cortina" onClick={onFechar}/>
+      <aside className="painel">
+        <div style={{padding:"18px 20px",borderBottom:"1px solid var(--linha)",display:"flex",justifyContent:"space-between",gap:12,alignItems:"flex-start"}}>
+          <div>
+            <h2 style={{fontSize:17,fontWeight:600,marginBottom:5}}>{lead.nome}</h2>
+            <span className="selo" style={{background:s.bg,color:s.cor}}>{s.rotulo} · {lead.score.pontos}/7</span>
+          </div>
+          <button className="btn-vazio" style={{padding:"4px 9px"}} onClick={onFechar}>Fechar</button>
+        </div>
+
+        <div style={{padding:20,overflowY:"auto",flex:1}} className="col">
+          {av.length>0 &&
+            <div style={{background:"#FBEEEB",border:"1px solid #F0C9C1",borderRadius:6,padding:"9px 11px",marginBottom:18}}>
+              <p style={{fontSize:12,color:"var(--vermelho)",fontWeight:500}}>Confira antes de ligar: {av.join(", ").toLowerCase()}</p>
+            </div>}
+
+          <Bloco titulo="Contato">
+            <Dado r="Telefone" v={lead.telefone||"—"}/>
+            <Dado r="E-mail" v={lead.email||"—"}/>
+            <Dado r="Empreendimento" v={lead.empreendimento}/>
+            <Dado r="Entrada" v={lead.criadoEm?new Date(lead.criadoEm).toLocaleString("pt-BR"):"—"}/>
+            <Dado r="Origem" v={`${lead.plataforma||"—"}${lead.anuncio?" · "+lead.anuncio:""}`}/>
+          </Bloco>
+
+          {zap.length>=10 &&
+            <a className="btn" href={`https://wa.me/${zap.startsWith("55")?zap:"55"+zap}`} target="_blank" rel="noreferrer"
+              style={{display:"block",textAlign:"center",textDecoration:"none",marginBottom:20}}>
+              Abrir conversa no WhatsApp
+            </a>}
+
+          {lead.score.porque.length>0 &&
+            <Bloco titulo="Por que esse score">
+              {lead.score.porque.map(d=><p key={d} style={{fontSize:12.5,marginBottom:5}}>· {d}</p>)}
+            </Bloco>}
+
+          {lead.perguntas.length>0 &&
+            <Bloco titulo="Respostas do formulário">
+              {lead.perguntas.map(([p,r])=>
+                <div key={p} style={{marginBottom:11}}>
+                  <p style={{fontSize:11,color:"var(--cinza)",marginBottom:2,textTransform:"capitalize"}}>{p}</p>
+                  <p style={{fontSize:13,textTransform:"capitalize"}}>{r}</p>
+                </div>)}
+            </Bloco>}
+
+          {lead.historico?.length>0 &&
+            <Bloco titulo="Movimentações">
+              {lead.historico.map((h,i)=>
+                <p key={i} style={{fontSize:12,color:"var(--cinza)",marginBottom:4}}>
+                  {new Date(h.quando).toLocaleString("pt-BR")} — {h.quem} moveu para{" "}
+                  <strong style={{color:"var(--navy)"}}>{ETAPAS.find(e=>e.id===h.para)?.nome}</strong>
+                </p>)}
+            </Bloco>}
+        </div>
+
+        <div style={{padding:16,borderTop:"1px solid var(--linha)"}}>
+          <p className="rotulo">Mover para</p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+            {ETAPAS.filter(e=>e.id!==lead.etapa).map(e=>
+              <button key={e.id} className="chip" onClick={()=>onMover(e.id)}>{e.nome}</button>)}
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+/* ─────────────── relatório ─────────────── */
+function Relatorio({leads,m,abas}){
+  const porEmp = abas.map(a=>{
+    const d = leads.filter(l=>l.empreendimento===a);
+    return {nome:a,total:d.length,
+      quentes:d.filter(l=>l.score.nivel==="quente").length,
+      visitas:d.filter(l=>["visita","proposta","fechado"].includes(l.etapa)).length};
+  }).filter(e=>e.total>0);
+  const melhores = [...leads].sort((a,b)=>b.score.pontos-a.score.pontos).slice(0,25);
+  const max = Math.max(1,...porEmp.map(e=>e.total));
+
+  return (
+    <div style={{flex:1,overflowY:"auto",padding:22}} className="col">
+      <h1 style={{fontSize:19,fontWeight:600,marginBottom:3}}>Relatório de leads</h1>
+      <p style={{fontSize:12.5,color:"var(--cinza)",marginBottom:24}}>
+        Nome do Cliente · {new Date().toLocaleDateString("pt-BR")} · {m.total} leads no filtro atual
+      </p>
+
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(145px,1fr))",gap:12,marginBottom:26}}>
+        {[["Leads",m.total,"var(--navy)"],["Quentes",m.quentes,"var(--vermelho)"],["Mornos",m.mornos,"var(--ambar)"],
+          ["Visita ou além",m.visitas,"var(--azul)"],["Fechados",m.fechados,"var(--azul)"]].map(([k,v,cor])=>
+          <div key={k} className="cartao" style={{padding:"14px 16px"}}>
+            <p style={{fontSize:11.5,color:"var(--cinza)",marginBottom:5}}>{k}</p>
+            <p className="num" style={{fontSize:25,fontWeight:600,color:cor}}>{v}</p>
+          </div>)}
+      </div>
+
+      {porEmp.length>0 &&
+        <div className="cartao" style={{marginBottom:24}}>
+          <h2 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Volume por empreendimento</h2>
+          {porEmp.map(e=>
+            <div key={e.nome} style={{marginBottom:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,marginBottom:5}}>
+                <span style={{fontWeight:500}}>{e.nome}</span>
+                <span className="num" style={{color:"var(--cinza)"}}>{e.total} leads · {e.quentes} quentes · {e.visitas} visitas</span>
+              </div>
+              <div style={{height:7,background:"var(--fundo)",borderRadius:4,overflow:"hidden",display:"flex"}}>
+                <div style={{width:`${e.quentes/max*100}%`,background:"var(--vermelho)"}}/>
+                <div style={{width:`${(e.total-e.quentes)/max*100}%`,background:"var(--azul)",opacity:.35}}/>
+              </div>
+            </div>)}
+          <p style={{fontSize:11,color:"var(--cinza)",marginTop:12}}>Vermelho: leads quentes. Azul: demais leads.</p>
+        </div>}
+
+      <div className="cartao">
+        <h2 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Melhores leads por score</h2>
+        <div style={{overflowX:"auto"}}>
+          <table>
+            <thead><tr>{["#","Nome","Telefone","Empreendimento","Score","Etapa"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+            <tbody>
+              {melhores.map((l,i)=>
+                <tr key={l.id}>
+                  <td style={{width:30}}>{i+1}</td>
+                  <td style={{fontWeight:500,color:"var(--navy)"}}>{l.nome}</td>
+                  <td className="num">{l.telefone}</td>
+                  <td>{l.empreendimento}</td>
+                  <td><span className="selo" style={{background:SCORE[l.score.nivel].bg,color:SCORE[l.score.nivel].cor}}>
+                    {SCORE[l.score.nivel].rotulo} {l.score.pontos}</span></td>
+                  <td>{ETAPAS.find(e=>e.id===l.etapa)?.nome}</td>
+                </tr>)}
+              {!melhores.length && <tr><td colSpan={6}>Nenhum lead no filtro atual.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────── eventos meta ─────────────── */
+function Eventos({capi,setCapi,log}){
+  return (
+    <div style={{flex:1,overflowY:"auto",padding:22}} className="col">
+      <h1 style={{fontSize:19,fontWeight:600,marginBottom:3}}>Eventos para o Meta</h1>
+      <p style={{fontSize:12.5,color:"var(--cinza)",marginBottom:22}}>
+        Pixel {PIXEL_ID}. Cada mudança de etapa devolve um evento para o Meta aprender quais leads viram visita e venda.
+      </p>
+
+      <div className="cartao" style={{marginBottom:18}}>
+        <label style={{display:"flex",alignItems:"center",gap:9,fontSize:13.5,fontWeight:500,cursor:"pointer"}}>
+          <input type="checkbox" checked={capi} onChange={e=>setCapi(e.target.checked)}/>
+          Enviar eventos ao mover leads
+        </label>
+        <p style={{fontSize:11.5,color:"var(--cinza)",marginTop:12,lineHeight:1.55}}>
+          O token de acesso fica guardado no servidor do Vercel, numa variável de ambiente,
+          e nunca chega ao navegador de quem abre a página. Não é preciso colar nada aqui.
+          Rodando o arquivo solto no computador (fora do Vercel) o envio não funciona,
+          porque não existe servidor para guardar o token — publique no Vercel para ativar.
+        </p>
+      </div>
+
+      <div className="cartao" style={{marginBottom:18}}>
+        <h2 style={{fontSize:14,fontWeight:600,marginBottom:14}}>O que cada etapa dispara</h2>
+        <table>
+          <thead><tr><th>Etapa no CRM</th><th>Evento enviado</th></tr></thead>
+          <tbody>
+            {ETAPAS.filter(e=>e.evento).map(e=>
+              <tr key={e.id}>
+                <td style={{color:"var(--navy)",fontWeight:500}}>{e.nome}</td>
+                <td style={{fontFamily:"ui-monospace,monospace"}}>{e.evento}</td>
+              </tr>)}
+          </tbody>
+        </table>
+        <p style={{fontSize:11.5,color:"var(--cinza)",marginTop:12,lineHeight:1.55}}>
+          E-mail e telefone vão criptografados em SHA-256, como o Meta exige. O evento de fechamento leva
+          o ticket médio de R$ 000.000 — ajuste quando tiver o valor real por empreendimento.
+        </p>
+      </div>
+
+      <div className="cartao">
+        <h2 style={{fontSize:14,fontWeight:600,marginBottom:14}}>Envios desta sessão</h2>
+        {!log.length
+          ? <p style={{fontSize:12.5,color:"var(--cinza)"}}>Nada enviado ainda. Ative o envio acima e mova um lead no kanban.</p>
+          : log.map((l,i)=>
+              <div key={i} style={{display:"flex",gap:10,padding:"8px 0",fontSize:12.5,
+                borderBottom:i<log.length-1?"1px solid var(--linha)":"none"}}>
+                <span className="num" style={{color:"var(--cinza)",flexShrink:0}}>{l.hora}</span>
+                <span style={{fontFamily:"ui-monospace,monospace",flexShrink:0}}>{l.evento}</span>
+                <span style={{color:"var(--cinza)",flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis"}}>{l.lead}</span>
+                <span style={{color:l.ok?"var(--azul)":"var(--vermelho)",flexShrink:0,textAlign:"right"}}>{l.detalhe}</span>
+              </div>)}
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────── config ─────────────── */
+function Config({abas,setAbas,onFechar}){
+  const [txt,setTxt] = useState(abas.join("\n"));
+  return (
+    <>
+      <div className="cortina" onClick={onFechar}/>
+      <div className="painel" style={{width:390}}>
+        <div style={{padding:"18px 20px",borderBottom:"1px solid var(--linha)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <h2 style={{fontSize:16,fontWeight:600}}>Configurações</h2>
+          <button className="btn-vazio" style={{padding:"4px 9px"}} onClick={onFechar}>Fechar</button>
+        </div>
+        <div style={{padding:20,flex:1,overflowY:"auto"}} className="col">
+          <label className="rotulo">Abas da planilha</label>
+          <p style={{fontSize:11.5,color:"var(--cinza)",marginBottom:9,lineHeight:1.55}}>
+            Um nome por linha, igualzinho ao da aba no Google Sheets.
+          </p>
+          <textarea className="campo" style={{height:150,resize:"vertical",fontFamily:"ui-monospace,monospace",fontSize:12.5}}
+            value={txt} onChange={e=>setTxt(e.target.value)}/>
+          <button className="btn" style={{width:"100%",marginTop:14}}
+            onClick={()=>{setAbas(txt.split("\n").map(s=>s.trim()).filter(Boolean));onFechar();}}>
+            Salvar abas
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const Bloco = ({titulo,children}) => (
+  <div style={{marginBottom:22}}>
+    <p className="rotulo">{titulo}</p>
+    {children}
+  </div>
+);
+const Dado = ({r,v}) => (
+  <div style={{display:"flex",justifyContent:"space-between",gap:12,padding:"5px 0",fontSize:12.5}}>
+    <span style={{color:"var(--cinza)",flexShrink:0}}>{r}</span>
+    <span style={{textAlign:"right",wordBreak:"break-word"}}>{v}</span>
+  </div>
+);
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App/>);
+</script>
